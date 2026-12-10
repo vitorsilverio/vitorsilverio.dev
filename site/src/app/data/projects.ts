@@ -65,6 +65,14 @@ export const projects: readonly Project[] = [
     year: '—',
   },
   {
+    name: 'pdfsift',
+    description:
+      'Converte PDF em Markdown estruturado para agentes de LLM (títulos, listas e tabelas em ordem de leitura), só com heurísticas: sem modelo de IA, sem OCR, sem rede. CLI e servidor MCP. Projetado e dirigido por mim; o código foi escrito pelo Claude Code.',
+    tags: ['Rust', 'PDF', 'Markdown', 'MCP', 'Vibe coding'],
+    repoUrl: gh('pdfsift'),
+    year: '2026',
+  },
+  {
     name: 'estudai',
     description:
       'Plataforma de estudos para concursos públicos com ajuda de IA (Estudar + AI = Estudai).',
