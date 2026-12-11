@@ -322,4 +322,12 @@ export const articles: readonly ArticleMeta[] = [
     excerpt: 'Um projeto compila uma CPU RV32IM nas camadas do Qwen3.5-4B e diz que ela é exata. Leio o Qwenputer como leio um emulador, separo o que o autor declara do que consegui verificar em Docker (a referência em Python contra o qemu e o riscv-tests recompilado) e comparo o ciclo dele com o do ArmCore.step().',
     tags: ['RISC-V', 'Emulação', 'LLM', 'Transformers', 'Leitura crítica', 'Docker'],
   },
+  {
+    slug: 'pdfsift-markdown-para-agentes-vibe-coding',
+    title: 'pdfsift: PDF em Markdown para agentes de IA, feito por vibe coding',
+    date: '2026-12-11',
+    readingTime: '25 min',
+    excerpt: 'O pdfsift é um conversor de PDF para Markdown que criei para agentes de IA: títulos, listas, tabelas e marcadores de página em vez de texto corrido, mais um comando de busca que devolve a página e a linha da tabela. Foi todo feito por vibe coding, e não roda modelo de IA nenhum. Mostro o problema com o pdftotext, como a ferramenta funciona, as medições de estrutura e o experimento com agentes (parcial, com modelos gratuitos) que testa se ela os deixa mais certeiros e mais baratos.',
+    tags: ['pdfsift', 'PDF', 'Markdown', 'Vibe coding', 'Claude Code', 'LLM', 'Agentes', 'MCP', 'Rust'],
+  },
 ];

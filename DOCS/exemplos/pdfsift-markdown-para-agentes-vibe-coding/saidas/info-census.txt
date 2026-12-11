@@ -1,0 +1,19 @@
+file: p60-279.pdf
+pages: 62
+pdf version: 1.6
+title: Income in the United States: 2022
+author: U.S. Census Bureau
+keywords: income in the united states 2022
+creator: Adobe InDesign 18.2 (Windows)
+producer: Adobe PDF Library 17.0
+created: 2023-08-30 07:22:55-04:00
+modified: 2023-09-11 09:27:58+01:00
+encrypted: no
+tagged: yes
+outline: none
+page sizes: 612 x 792 pt (Letter) on 1-21,37-41,45-62; 792 x 612 pt (Letter landscape) on 22-36,42-44
+text: 62/62 pages
+images: 4; figures: 5
+markdown: ~84.1k tokens (336312 chars); largest page: 50 (~3.8k tokens)
+next: pdfsift find p60-279.pdf <term>
+next: pdfsift p60-279.pdf --pages 1-12

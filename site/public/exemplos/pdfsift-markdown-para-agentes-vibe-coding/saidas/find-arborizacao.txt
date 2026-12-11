@@ -1,0 +1,5 @@
+p.6 · Tabela 1 - Número de indivíduos, frequência relativa por espécie identificada e origem da espécie
+| NOME CIENTÍFICO | NOME POPULAR | N° INDIVÍDUOS | FREQUÊNCIA | ORIGEM |
+| --- | --- | --- | --- | --- |
+| Dypsis decaryi | Palmeira-triângulo | 31 | 1,33% | E |
+1 hit (showing 1); if a hit is not enough, read its page: pdfsift arborizacao.pdf --pages 6

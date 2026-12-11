@@ -43,6 +43,7 @@
 /artigos/memoria-e-mmio-no-emulador
 /artigos/assinatura-pdf-pades-icp-brasil
 /artigos/qwenputer-cpu-risc-v-nos-pesos
+/artigos/pdfsift-markdown-para-agentes-vibe-coding
 /tags/tutorial
 /tags/arm
 /tags/arm-jitter
@@ -50,11 +51,11 @@
 /tags/emulacao
 /tags/armbox
 /tags/seguranca
+/tags/llm
 /tags/thumb
 /tags/decodificacao
 /tags/docker
 /tags/ia
-/tags/llm
 /tags/python
 /tags/engenharia-reversa
 /tags/objdump
@@ -72,10 +73,13 @@
 /tags/debug
 /tags/defesa
 /tags/java
+/tags/mcp
+/tags/pdf
 /tags/rce
 /tags/registradores
 /tags/tls
 /tags/trilha
+/tags/agentes
 /tags/and
 /tags/angular
 /tags/api
@@ -92,6 +96,7 @@
 /tags/carimbo-do-tempo
 /tags/carreira
 /tags/chamada
+/tags/claude-code
 /tags/codigo-aberto
 /tags/compiladores
 /tags/consoles
@@ -118,7 +123,7 @@
 /tags/leitura-critica
 /tags/linker
 /tags/load-store
-/tags/mcp
+/tags/markdown
 /tags/memoria
 /tags/mmio
 /tags/mod-php
@@ -128,7 +133,7 @@
 /tags/openssl
 /tags/orr
 /tags/pades
-/tags/pdf
+/tags/pdfsift
 /tags/pep-836
 /tags/pessoal
 /tags/php
@@ -138,6 +143,7 @@
 /tags/ps5
 /tags/revogacao
 /tags/risc-v
+/tags/rust
 /tags/sala-limpa
 /tags/semihosting
 /tags/signals
@@ -148,3 +154,4 @@
 /tags/switch-2
 /tags/transformers
 /tags/v8
+/tags/vibe-coding

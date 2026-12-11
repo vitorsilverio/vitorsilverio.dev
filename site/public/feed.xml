@@ -6,7 +6,23 @@
     <atom:link href="https://vitorsilverio.dev/feed.xml" rel="self" type="application/rss+xml" />
     <description>Artigos sobre ARM, emulação e tecnologia, escritos com ajuda de IA por Vítor Silvério.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Mon, 02 Nov 2026 11:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 11:00:00 GMT</lastBuildDate>
+    <item>
+      <title>pdfsift: PDF em Markdown para agentes de IA, feito por vibe coding</title>
+      <link>https://vitorsilverio.dev/artigos/pdfsift-markdown-para-agentes-vibe-coding/</link>
+      <guid isPermaLink="true">https://vitorsilverio.dev/artigos/pdfsift-markdown-para-agentes-vibe-coding/</guid>
+      <pubDate>Fri, 11 Dec 2026 11:00:00 GMT</pubDate>
+      <description>O pdfsift é um conversor de PDF para Markdown que criei para agentes de IA: títulos, listas, tabelas e marcadores de página em vez de texto corrido, mais um comando de busca que devolve a página e a linha da tabela. Foi todo feito por vibe coding, e não roda modelo de IA nenhum. Mostro o problema com o pdftotext, como a ferramenta funciona, as medições de estrutura e o experimento com agentes (parcial, com modelos gratuitos) que testa se ela os deixa mais certeiros e mais baratos.</description>
+      <category>pdfsift</category>
+      <category>PDF</category>
+      <category>Markdown</category>
+      <category>Vibe coding</category>
+      <category>Claude Code</category>
+      <category>LLM</category>
+      <category>Agentes</category>
+      <category>MCP</category>
+      <category>Rust</category>
+    </item>
     <item>
       <title>Qwenputer: uma CPU RISC-V nos pesos de um LLM, lida como se fosse um emulador</title>
       <link>https://vitorsilverio.dev/artigos/qwenputer-cpu-risc-v-nos-pesos/</link>

@@ -84,6 +84,8 @@ const postLoaders = {
     import('./pages/article-detail/posts/assinatura-pdf-pades-icp-brasil').then((m) => m.ArticleAssinaturaPdfPadesIcpBrasil),
   'qwenputer-cpu-risc-v-nos-pesos': () =>
     import('./pages/article-detail/posts/qwenputer-cpu-risc-v-nos-pesos').then((m) => m.ArticleQwenputerCpuRiscVNosPesos),
+  'pdfsift-markdown-para-agentes-vibe-coding': () =>
+    import('./pages/article-detail/posts/pdfsift-markdown-para-agentes-vibe-coding').then((m) => m.ArticlePdfsiftMarkdownParaAgentesVibeCoding),
 } as const;
 
 /** Casa /tags/<slug> só para tags que existem; qualquer outro slug cai no 404. */

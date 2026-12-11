@@ -1,0 +1,17 @@
+file: colunas.pdf
+pages: 3
+pdf version: 1.4
+title: Colunas Estreitas, Hifenização e Ligaduras
+creator: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+producer: Skia/PDF m158
+created: 2026-11-29 05:15:57+00:00
+modified: 2026-11-29 05:15:57+00:00
+encrypted: no
+tagged: yes
+outline: none
+page size: 420 x 595 pt (A5)
+text: 3/3 pages
+images: 0
+markdown: ~1.7k tokens (6869 chars); largest page: 2 (~672 tokens)
+next: pdfsift find colunas.pdf <term>
+next: pdfsift colunas.pdf

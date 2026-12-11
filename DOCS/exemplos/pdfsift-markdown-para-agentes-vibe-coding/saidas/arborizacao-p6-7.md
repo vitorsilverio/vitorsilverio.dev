@@ -1,0 +1,104 @@
+<!-- pdfsift: source=arborizacao.pdf pages=6-7/31 -->
+<!-- page: 6 -->
+| *Tibouchina granulosa* | Quaresmeira | 57 | 2,44% | N |
+|---|---|---|---|---|
+| *Dypsis lutescens* | Palmeira-areca | 52 | 2,23% | E |
+| *Euphorbia leucocephala* | Neve-da-montanha | 40 | 1,71% | E |
+| *Lagerstroemia indica* | Resedá | 37 | 1,58% | E |
+| *Mangifera indica* | Mangueira | 36 | 1,54% | E |
+| *Psidium guajava--------------* | Goiabeira | 34 | 1,46% | N |
+| *Yucca spp.* | Yuca | 31 | 1,33% | E |
+| *Dypsis decaryi* | Palmeira-triângulo | 31 | 1,33% | E |
+| *Thuja occidentalis* | Pinheiro-thuja | 31 | 1,33% | E |
+| *Machaerium villosum* | Jacarandá-paulista | 30 | 1,28% | N |
+| *Spathodea campanulata* | Spatódea | 28 | 1,20% | E |
+| *Hibiscus rosa-sinensis* | Hibisco-rosa | 27 | 1,16% | E |
+| *Nerium oleander* | Espirradeira | 26 | 1,11% | E |
+| *Morus alba* | Amoreira | 24 | 1,03% | E |
+| *Malpighia spp.* | Aceroleira | 22 | 0,94% | E |
+| *Syagrus romanzoffiana* | Palmeira-jerivá | 20 | 0,86% | N |
+| *Caesalpinia pulcherrima* | Flamboyanzinho | 17 | 0,73% | E |
+| *Phoenix roebelenii* | Palmeira-fênix | 17 | 0,73% | E |
+| *Syzygium jambolanum* | Jambolão | 16 | 0,69% | N |
+| *Plumeria rubra* | Jasmim-manga | 15 | 0,64% | E |
+| *Callistemon spp.* | Escova-de-garrafa | 14 | 0,60% | E |
+| *Plumeria pudica* | Jasmim-do-caribe | 14 | 0,60% | E |
+| *Persea americana* | Abacateiro | 14 | 0,60% | E |
+| *Codiaeum variegatum* | Cróton | 13 | 0,56% | E |
+| *Cycas circinalis* | Cica | 13 | 0,56% | E |
+| *Pinus spp.* | Pinus | 12 | 0,51% | E |
+| *Clitoria fairchildiana* | Sombreiro | 11 | 0,47% | E |
+| *Annona muricata* | Gravioleira | 10 | 0,43% | E |
+| *Eugenia uniflora* | Pitangueira | 10 | 0,43% | N |
+| *Eriobotrya japônica* | Nespereira | 10 | 0,43% | E |
+| *Piptadenia gonoacantha* | Pau-jacaré | 10 | 0,43% | N |
+| *Citrus limonia* | Limão-capeta | 9 | 0,39% | E |
+| *Delonix regia* | Flamboyant | 9 | 0,39% | E |
+| *Carica papaya* | Mamoeiro | 9 | 0,39% | E |
+| *Podocarpus macrophyllus* | Pinheiro-budista | 9 | 0,39% | E |
+| Megaskepasma | | | | |
+| *erythrochlamys* | Capota-vermelha | 9 | 0,39% | E |
+| *Livistona chinensis* | Palmeira-leque | 9 | 0,39% | E |
+| *Cariniana spp.* | Jequitibá | 9 | 0,39% | E |
+| *Ficus benjamina* | Ficus | 9 | 0,39% | E |
+| *Acrocomia aculeata* | Macaúba | 8 | 0,34% | N |
+| *Cupressus sempervirens* | Cipreste | 8 | 0,34% | E |
+| *Leucaena leucocephala* | Leucena | 8 | 0,34% | E |
+| *Tibouchina mutabilis* | Manacá-da-serra | 7 | 0,30% | E |
+| *Machaerium hirtum* | Jacarandá-de-espinho | 7 | 0,30% | N |
+| *Pterodon emarginatus* | Sucupira | 7 | 0,30% | N |
+| *Cedrela angustifólia* | Cedro | 7 | 0,30% | E |
+| *Clusia fluminensis* | Clusia | 6 | 0,26% | E |
+| *Bougainvillea glabra* | Bougainville | 6 | 0,26% | E |
+
+<!-- page: 7 -->
+| *Dracaena spp.* | Drassena | 6 | 0,26% | E |
+|---|---|---|---|---|
+| *Paubrasilia echinata* | Pau-brasil | 6 | 0,26% | N |
+| *Duranta erecta aurea* | Pingo-de-ouro | 5 | 0,21% | E |
+| *Filicium decipiens* | Felício | 5 | 0,21% | E |
+| *Tamarindus indica* | Tamarindo | 5 | 0,21% | E |
+| *Cinnamomum cassia* | Canela | 5 | 0,21% | E |
+| *Jacaranda mimosifolia* | Jacarandá-mimoso | 5 | 0,21% | E |
+| *Plinia cauliflora* | Jabuticabeira | 4 | 0,17% | N |
+| *Schinus terebinthifolia* | Aroeira-vermelha | 4 | 0,17% | N |
+| *Anacardium occidentale* | Cajueiro | 4 | 0,17% | E |
+| *Inga edulis* | Ingá-cipó | 4 | 0,17% | N |
+| *Plathymenia spp.* | Vinhático | 4 | 0,17% | N |
+| *Cassia fistula* | Acácia-imperial | 4 | 0,17% | E |
+| *Allamanda catártica* | Alamanda-amarela | 4 | 0,17% | E |
+| *Artocarpus heterophyllus* | Jaqueira | 4 | 0,17% | E |
+| *Cajanus cajan* | Feijão-guandu | 4 | 0,17% | E |
+| *Magnolia grandiflora* | Magnólia | 4 | 0,17% | E |
+| *Senna macranthera* | Pau-fava | 4 | 0,17% | N |
+| *Copaifera langsdorffii* | Copaíba | 4 | 0,17% | N |
+| *Terminalia catappa* | Amendoeira-da-praia | 4 | 0,17% | E |
+| *Schizolobium Parahyba* | Guapuruvu | 3 | 0,13% | N |
+| *Sapindus saponária* | Árvore-sabão | 3 | 0,13% | N |
+| *Solanum lycocarpum* | Lobeira | 3 | 0,13% | N |
+| *Ceiba speciosa* | Paineira-rosa | 3 | 0,13% | N |
+| *Anadenanthera colubrina* | Angico-branco | 3 | 0,13% | N |
+| *Caryocar brasiliense* | Pequizeiro | 3 | 0,13% | N |
+| *Peltophorum dubium* | Canafístula | 3 | 0,13% | N |
+| *Hymenaea spp.* | Jatobá | 3 | 0,13% | N |
+| *Cecropia spp.* | Embaúba | 3 | 0,13% | N |
+| *Zanthoxylum rhoifolium* | Mamica-de-porca | 3 | 0,13% | N |
+| *Guarea kunthiana* | Peloteira | 3 | 0,13% | N |
+| *Garcinia gardneriana* | Bacupari | 3 | 0,13 | N |
+| *Euphorbia pulcherrima* | Bico-de-papagaio | 2 | 0,09% | E |
+| *Ravenala madagascariensis* | Árvore-do-viajante | 2 | 0,09% | E |
+| *Libidibia férrea* | Pau-ferro | 2 | 0,09% | N |
+| *Citrus spp.* | Limoeiro | 2 | 0,09% | E |
+| *Litchi chinensis* | Lichia | 2 | 0,09% | E |
+| *Bambusa vulgaris* | Bambu | 2 | 0,09% | E |
+| *Ipomoea carnea* | Algodão-bravo | 2 | 0,09% | N |
+| *Muntingia calabura* | Calabura | 2 | 0,09% | E |
+| *Elaeis guineensis* | Palmeira-dendê | 2 | 0,09% | E |
+| *Jatropha multifida* | Merthiolate | 2 | 0,09% | E |
+| *Ligustrum lucidum* | Ligustro | 2 | 0,09% | E |
+| *Cupania vernalis* | Camboatá | 2 | 0,09% | N |
+| *Luehea ochrophylla* | Açoita-cavalo | 2 | 0,09% | N |
+| *Beaucarnea recurvata* | Pata-de-elefante | 2 | 0,09% | E |
+| *Acacia mangium* | Acácia-mangium | 2 | 0,09% | E |
+| *Leea coccínea* | Léa-verde | 2 | 0,09% | E |
+| *Caryota mitis* | Palmeira-rabo-de-peixe | 2 | 0,09% | E |
