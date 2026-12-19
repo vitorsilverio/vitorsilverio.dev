@@ -1,0 +1,76 @@
+<div class="questao" role="group" [attr.aria-labelledby]="idRotulo">
+  <p class="rotulo" [id]="idRotulo">{{ rotulo() }}</p>
+  <div class="enunciado" [id]="idEnunciado"><ng-content select=".q-enunciado" /></div>
+  @if (interativo()) {
+    <div
+      class="alternativas"
+      role="radiogroup"
+      [attr.aria-labelledby]="idEnunciado"
+      [class.certo-errado]="tipo() === 'certo-errado'"
+    >
+      @for (o of opcoes(); track o.valor) {
+        <label
+          class="alt"
+          [class.marcada]="escolha() === o.valor"
+          [class.correta]="escolha() && o.valor.toLowerCase() === resposta().toLowerCase()"
+          [class.errada]="
+            escolha() === o.valor && o.valor.toLowerCase() !== resposta().toLowerCase()
+          "
+        >
+          <input
+            #radio
+            type="radio"
+            [name]="nomeGrupo"
+            [value]="o.valor"
+            [checked]="escolha() === o.valor"
+            (change)="escolher(o.valor)"
+          />
+          <span class="marcador" aria-hidden="true">{{
+            tipo() === 'certo-errado' ? (escolha() === o.valor ? '(X)' : '( )') : o.marcador
+          }}</span>
+          @if (tipo() === 'multipla') {
+            <span class="texto" [innerHTML]="o.html"></span>
+          } @else {
+            <span class="texto">{{ o.nome }}</span>
+          }
+          @if (selo(o.valor); as s) {
+            <span class="selo">{{ s }}</span>
+          }
+        </label>
+      }
+    </div>
+  } @else if (tipo() === 'certo-errado') {
+    <ul class="opcoes" role="list">
+      <li>Certo</li>
+      <li>Errado</li>
+    </ul>
+  } @else {
+    <ng-content select=".q-alternativas" />
+  }
+  @if (interativo()) {
+    <div class="feedback">
+      <p class="resultado" role="status" aria-live="polite">{{ resultado() }}</p>
+      @if (escolha()) {
+        <button type="button" class="refazer" (click)="refazer()">Refazer</button>
+      }
+    </div>
+  }
+  <details #detalhes>
+    <summary>Ver resposta</summary>
+    <div class="gabarito">
+      <p class="resposta">
+        Resposta: <strong>{{ respostaTexto() }}</strong>
+      </p>
+      <ng-content select=".q-comentario" />
+    </div>
+  </details>
+  @if (autoria() === 'propria') {
+    <p class="origem">Questão de minha autoria, no estilo da banca.</p>
+  } @else if (fonte()) {
+    <p class="origem">
+      <a [href]="fonte()" target="_blank" rel="noopener"
+        >Ver a questão original<span class="visually-hidden"> (abre em nova aba)</span></a
+      >
+    </p>
+  }
+</div>

@@ -11,6 +11,7 @@ import { tagLinhaDoTempo } from './lib/linha-do-tempo.mjs';
 import { tagGrafico } from './lib/grafico.mjs';
 import { tagCircuito, tagComponente } from './lib/circuito.mjs';
 import { tagFormula } from './lib/formula.mjs';
+import { tagQuestao } from './lib/questao.mjs';
 import { extensaoTraducao, preservarEspacos, usaTraducao } from './lib/traducao.mjs';
 import { marcarMatriz, marcarTabela } from './lib/tabela-lista.mjs';
 
@@ -50,7 +51,7 @@ const USAGE =
 // --------------------------------------------------------------------------
 let mdMeta = null;
 let mdTemplate = null;
-let mdUsa = { routerLink: false, bitField: false, objdump: false, figura: false, nota: false, formula: false, linhaDoTempo: false, grafico: false, esquema: false, componente: false, traducao: false };
+let mdUsa = { routerLink: false, bitField: false, objdump: false, figura: false, nota: false, formula: false, questao: false, linhaDoTempo: false, grafico: false, esquema: false, componente: false, traducao: false };
 
 if (opts.from) {
   const mdPath = resolve(SITE_ROOT, opts.from);
@@ -265,7 +266,7 @@ function escAttr(s) {
  *   "Artigos relacionados" que o próprio article-detail já renderiza)
  */
 function mdBodyToHtml(body, knownSlugs = new Set(), mdDir = SITE_ROOT) {
-  const usa = { routerLink: false, bitField: false, objdump: false, figura: false, nota: false, formula: false, linhaDoTempo: false, grafico: false, esquema: false, componente: false, traducao: false };
+  const usa = { routerLink: false, bitField: false, objdump: false, figura: false, nota: false, formula: false, questao: false, linhaDoTempo: false, grafico: false, esquema: false, componente: false, traducao: false };
   const deadLinks = [];
   const candidatosBf = [];
   let autoObjdump = 0;
@@ -273,6 +274,7 @@ function mdBodyToHtml(body, knownSlugs = new Set(), mdDir = SITE_ROOT) {
   const avisosImg = [];
   const avisosNota = [];
   const avisosFormula = [];
+  const avisosQuestao = [];
   const avisosTempo = [];
   const avisosGrafico = [];
   const avisosEsquema = [];
@@ -396,6 +398,15 @@ function mdBodyToHtml(body, knownSlugs = new Set(), mdDir = SITE_ROOT) {
       avisosEsquema.push(...erros);
       if (tag === null) return '';
       usa.componente = true;
+      return tag;
+    }
+    if (tipo === 'questao') {
+      const { html: tag, erros } = tagQuestao(legenda, text, (md) =>
+        marked.parseInline(md, { renderer }),
+      );
+      avisosQuestao.push(...erros);
+      if (tag === null) return '';
+      usa.questao = true;
       return tag;
     }
     if (tipo === 'formula') {
@@ -572,6 +583,11 @@ function mdBodyToHtml(body, knownSlugs = new Set(), mdDir = SITE_ROOT) {
       `⚠ ${avisosFormula.length} problema(s) com fórmulas:\n  ` + avisosFormula.join('\n  '),
     );
   }
+  if (avisosQuestao.length) {
+    console.warn(
+      `⚠ ${avisosQuestao.length} problema(s) com questões:\n  ` + avisosQuestao.join('\n  '),
+    );
+  }
   if (autoObjdump) {
     console.log(`• ${autoObjdump} bloco(s) reconhecido(s) como objdump → <app-objdump>`);
   }
@@ -617,7 +633,7 @@ function buildPostComponent() {
   const safe = bodyHtml.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '$\\{');
 
   // O stub (sem `--from`) já vem com um link, então importa RouterLink.
-  const usa = mdTemplate ? mdUsa : { routerLink: true, bitField: false, objdump: false, figura: false, nota: false, formula: false, linhaDoTempo: false, grafico: false, esquema: false, componente: false, traducao: false };
+  const usa = mdTemplate ? mdUsa : { routerLink: true, bitField: false, objdump: false, figura: false, nota: false, formula: false, questao: false, linhaDoTempo: false, grafico: false, esquema: false, componente: false, traducao: false };
 
   const nomes = [];
   const linhas = [];
@@ -640,6 +656,10 @@ function buildPostComponent() {
   if (usa.formula) {
     nomes.push('Formula');
     linhas.push("import { Formula } from '../../../shared/formula/formula';");
+  }
+  if (usa.questao) {
+    nomes.push('Questao');
+    linhas.push("import { Questao } from '../../../shared/questao/questao';");
   }
   if (usa.linhaDoTempo) {
     nomes.push('LinhaDoTempo');
