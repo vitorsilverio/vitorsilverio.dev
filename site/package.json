@@ -10,6 +10,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "novo-artigo": "node scripts/new-article.mjs",
+    "esquema:imagem": "docker build -t vitorsilverio-schemdraw:0.23 docker/schemdraw",
     "highlight-posts": "node scripts/highlight-posts.mjs",
     "prompts": "node scripts/gen-prompts.mjs",
     "migra-blocos": "node scripts/migra-blocos.mjs",

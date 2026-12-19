@@ -9,6 +9,7 @@ import { dimensoes, parseFiguras } from './lib/imagem.mjs';
 import { tagNota } from './lib/nota.mjs';
 import { tagLinhaDoTempo } from './lib/linha-do-tempo.mjs';
 import { tagGrafico } from './lib/grafico.mjs';
+import { tagCircuito, tagComponente } from './lib/circuito.mjs';
 import { tagFormula } from './lib/formula.mjs';
 import { extensaoTraducao, preservarEspacos, usaTraducao } from './lib/traducao.mjs';
 import { marcarMatriz, marcarTabela } from './lib/tabela-lista.mjs';
@@ -49,7 +50,7 @@ const USAGE =
 // --------------------------------------------------------------------------
 let mdMeta = null;
 let mdTemplate = null;
-let mdUsa = { routerLink: false, bitField: false, objdump: false, figura: false, nota: false, formula: false, linhaDoTempo: false, grafico: false, traducao: false };
+let mdUsa = { routerLink: false, bitField: false, objdump: false, figura: false, nota: false, formula: false, linhaDoTempo: false, grafico: false, esquema: false, componente: false, traducao: false };
 
 if (opts.from) {
   const mdPath = resolve(SITE_ROOT, opts.from);
@@ -264,7 +265,7 @@ function escAttr(s) {
  *   "Artigos relacionados" que o próprio article-detail já renderiza)
  */
 function mdBodyToHtml(body, knownSlugs = new Set(), mdDir = SITE_ROOT) {
-  const usa = { routerLink: false, bitField: false, objdump: false, figura: false, nota: false, formula: false, linhaDoTempo: false, grafico: false, traducao: false };
+  const usa = { routerLink: false, bitField: false, objdump: false, figura: false, nota: false, formula: false, linhaDoTempo: false, grafico: false, esquema: false, componente: false, traducao: false };
   const deadLinks = [];
   const candidatosBf = [];
   let autoObjdump = 0;
@@ -274,6 +275,7 @@ function mdBodyToHtml(body, knownSlugs = new Set(), mdDir = SITE_ROOT) {
   const avisosFormula = [];
   const avisosTempo = [];
   const avisosGrafico = [];
+  const avisosEsquema = [];
 
   /// Dimensões do arquivo: em public/ (já publicado) ou ao lado do .md (rascunho).
   const lerDims = (src) => {
@@ -290,9 +292,13 @@ function mdBodyToHtml(body, knownSlugs = new Set(), mdDir = SITE_ROOT) {
   const tagFigura = (f) => {
     usa.figura = true;
     const leg = f.legenda ? `\n      legenda="${escAttr(f.legenda)}"` : '';
+    const cred =
+      (f.credito ? `\n      credito="${escAttr(f.credito)}"` : '') +
+      (f.licenca ? `\n      licenca="${escAttr(f.licenca)}"` : '') +
+      (f.fonte ? `\n      fonte="${escAttr(f.fonte)}"` : '');
     return (
       `<app-figura\n      src="${escAttr(f.src)}"\n      alt="${escAttr(f.alt)}"` +
-      `\n      [largura]="${f.largura}"\n      [altura]="${f.altura}"${leg}\n    />\n`
+      `\n      [largura]="${f.largura}"\n      [altura]="${f.altura}"${leg}${cred}\n    />\n`
     );
   };
 
@@ -371,6 +377,25 @@ function mdBodyToHtml(body, knownSlugs = new Set(), mdDir = SITE_ROOT) {
       avisosGrafico.push(...erros);
       if (tag === null) return '';
       usa.grafico = true;
+      return tag;
+    }
+    if (tipo === 'circuito') {
+      const { html: tag, erros } = tagCircuito(legenda, text);
+      avisosEsquema.push(...erros);
+      if (tag === null) return '';
+      usa.esquema = true;
+      return tag;
+    }
+    if (tipo === 'componente') {
+      const { html: tag, erros } = tagComponente(
+        legenda,
+        text,
+        (md) => marked.parseInline(md, { renderer }),
+        lerDims,
+      );
+      avisosEsquema.push(...erros);
+      if (tag === null) return '';
+      usa.componente = true;
       return tag;
     }
     if (tipo === 'formula') {
@@ -536,6 +561,12 @@ function mdBodyToHtml(body, knownSlugs = new Set(), mdDir = SITE_ROOT) {
       `⚠ ${avisosGrafico.length} problema(s) com gráficos:\n  ` + avisosGrafico.join('\n  '),
     );
   }
+  if (avisosEsquema.length) {
+    console.warn(
+      `⚠ ${avisosEsquema.length} problema(s) com circuitos/componentes:\n  ` +
+        avisosEsquema.join('\n  '),
+    );
+  }
   if (avisosFormula.length) {
     console.warn(
       `⚠ ${avisosFormula.length} problema(s) com fórmulas:\n  ` + avisosFormula.join('\n  '),
@@ -586,7 +617,7 @@ function buildPostComponent() {
   const safe = bodyHtml.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '$\\{');
 
   // O stub (sem `--from`) já vem com um link, então importa RouterLink.
-  const usa = mdTemplate ? mdUsa : { routerLink: true, bitField: false, objdump: false, figura: false, nota: false, formula: false, linhaDoTempo: false, grafico: false, traducao: false };
+  const usa = mdTemplate ? mdUsa : { routerLink: true, bitField: false, objdump: false, figura: false, nota: false, formula: false, linhaDoTempo: false, grafico: false, esquema: false, componente: false, traducao: false };
 
   const nomes = [];
   const linhas = [];
@@ -617,6 +648,14 @@ function buildPostComponent() {
   if (usa.grafico) {
     nomes.push('Grafico');
     linhas.push("import { Grafico } from '../../../shared/grafico/grafico';");
+  }
+  if (usa.esquema) {
+    nomes.push('Esquema');
+    linhas.push("import { Esquema } from '../../../shared/esquema/esquema';");
+  }
+  if (usa.componente) {
+    nomes.push('Componente');
+    linhas.push("import { Componente } from '../../../shared/componente/componente';");
   }
   if (usa.traducao) {
     nomes.push('Traducao');

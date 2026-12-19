@@ -30,4 +30,7 @@
   @if (legenda()) {
     <figcaption class="fg-cap">{{ legenda() }}</figcaption>
   }
+  @if (credito() || licenca() || fonte()) {
+    <app-credito [credito]="credito()" [licenca]="licenca()" [fonte]="fonte()" />
+  }
 </figure>

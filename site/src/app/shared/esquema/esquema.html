@@ -1,0 +1,14 @@
+<figure class="es" [attr.aria-labelledby]="id + '-t'" [attr.aria-describedby]="id + '-r'">
+  <div
+    class="es-painel"
+    tabindex="0"
+    role="group"
+    [attr.aria-label]="'Desenho do esquema: ' + titulo()"
+  >
+    <ng-content />
+  </div>
+  <figcaption class="es-cap">
+    <strong [id]="id + '-t'" class="es-titulo">{{ titulo() }}</strong>
+    <span [id]="id + '-r'" class="es-resumo">{{ resumo() }}</span>
+  </figcaption>
+</figure>

@@ -55,4 +55,24 @@ describe('Figura', () => {
     expect(el.querySelector('a')).toBeNull();
     expect(el.querySelector('img')!.getAttribute('alt')).toBe('');
   });
+
+  it('sem crédito, não renderiza linha de crédito (HTML atual intacto)', () => {
+    expect(render().querySelector('app-credito')).toBeNull();
+  });
+
+  it('com crédito, licença e fonte, mostra a linha de crédito com link', () => {
+    const fixture = TestBed.createComponent(Figura);
+    fixture.componentRef.setInput('src', '/x.png');
+    fixture.componentRef.setInput('alt', 'Algo');
+    fixture.componentRef.setInput('largura', 10);
+    fixture.componentRef.setInput('altura', 10);
+    fixture.componentRef.setInput('credito', 'Fulano');
+    fixture.componentRef.setInput('licenca', 'CC BY 4.0');
+    fixture.componentRef.setInput('fonte', 'https://x.org/f');
+    fixture.detectChanges();
+    const c = (fixture.nativeElement as HTMLElement).querySelector('app-credito')!;
+    expect(c.textContent).toContain('Fulano');
+    expect(c.textContent).toContain('CC BY 4.0');
+    expect(c.querySelector('a')!.getAttribute('href')).toBe('https://x.org/f');
+  });
 });

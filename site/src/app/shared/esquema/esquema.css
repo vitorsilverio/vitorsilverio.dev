@@ -1,0 +1,67 @@
+:host {
+  display: block;
+  margin: 1.75rem 0;
+}
+
+.es {
+  margin: 0;
+}
+
+/* Rola dentro do painel; a página nunca rola na horizontal. */
+.es-painel {
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 0.75rem;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  /* Sombras de borda só aparecem onde há mais desenho para rolar (CSS puro, vale no prerender):
+     as camadas "local" cobrem a sombra quando a borda foi alcançada. */
+  --es-sombra: color-mix(in srgb, var(--text) 55%, transparent);
+  background:
+    linear-gradient(to right, var(--surface) 30%, transparent) left center / 2rem 100% no-repeat
+      local,
+    linear-gradient(to left, var(--surface) 30%, transparent) right center / 2rem 100% no-repeat
+      local,
+    radial-gradient(farthest-side at 0 50%, var(--es-sombra), transparent) left center / 0.6rem 100%
+      no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--es-sombra), transparent) right center / 0.6rem
+      100% no-repeat scroll,
+    var(--surface);
+  -webkit-overflow-scrolling: touch;
+}
+
+:host-context([data-theme='dark']) .es-painel {
+  --es-sombra: color-mix(in srgb, var(--text) 35%, transparent);
+}
+
+.es-painel:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* O SVG é conteúdo projetado: sem o atributo de encapsulamento deste componente. */
+:host ::ng-deep .es-painel > svg {
+  display: block;
+  /* Tamanho natural (texto do desenho ~16px, `--es-w` vem do gerador): nunca amplia além disso,
+     encolhe em painel estreito e fica centralizado em painel largo. */
+  width: var(--es-w, 100%);
+  margin-inline: auto;
+  /* Esquemas pequenos cabem no painel; um esquema largo declara a largura mínima legível em
+     [larguraMinima] e então rola em vez de encolher. */
+  min-width: var(--es-min, 0);
+  max-width: 100%;
+  height: auto;
+}
+
+.es-cap {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.es-titulo {
+  display: block;
+  color: var(--text);
+}

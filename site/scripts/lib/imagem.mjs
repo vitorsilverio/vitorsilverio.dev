@@ -49,7 +49,8 @@ export function dimensoes(b) {
 /**
  * Interpreta o bloco ```figura: uma figura por linha,
  * `src | alt | largura x altura | legenda`. Largura x altura pode ficar vazio
- * (lido do arquivo via `lerDims`); legenda é opcional.
+ * (lido do arquivo via `lerDims`); legenda é opcional. Depois da legenda, opcionais:
+ * `crédito | licença | fonte`.
  */
 export function parseFiguras(texto, lerDims) {
   const figuras = [];
@@ -58,7 +59,7 @@ export function parseFiguras(texto, lerDims) {
     .split('\n')
     .map((l) => l.trim())
     .filter(Boolean)) {
-    const [src = '', alt = '', dims = '', ...resto] = linha.split('|').map((s) => s.trim());
+    const [src = '', alt = '', dims = '', ...extras] = linha.split('|').map((s) => s.trim());
     if (!src || !alt) {
       erros.push(`figura sem src ou alt: "${linha.slice(0, 60)}"`);
       continue;
@@ -76,7 +77,21 @@ export function parseFiguras(texto, lerDims) {
       }
       ({ largura, altura } = d);
     }
-    figuras.push({ src, alt, largura, altura, legenda: resto.join('|').trim() });
+    // Crédito opcional (fotos de terceiros): `… | legenda | crédito | licença | fonte`. Só vale com
+    // pelo menos legenda, crédito e licença (3 colunas); com menos, tudo depois de "largura x
+    // altura" é a legenda (barras `|` incluídas), como sempre foi.
+    const [legenda = '', credito = '', licenca = '', ...resto] = extras;
+    if (extras.length < 3) {
+      figuras.push({ src, alt, largura, altura, legenda: extras.join('|').trim() });
+      continue;
+    }
+    const fig = { src, alt, largura, altura, legenda };
+    if (credito) fig.credito = credito;
+    if (licenca) fig.licenca = licenca;
+    const fonte = resto.join('|').trim();
+    if (fonte) fig.fonte = fonte;
+    if (credito && !licenca) erros.push(`figura ${src}: crédito sem licença`);
+    figuras.push(fig);
   }
   return { figuras, erros };
 }

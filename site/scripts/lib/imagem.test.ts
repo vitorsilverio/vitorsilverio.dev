@@ -48,3 +48,55 @@ describe('imagem', () => {
     expect(erros).toHaveLength(2);
   });
 });
+
+describe('crédito na cerca figura', () => {
+  const dims = () => null;
+
+  it('lê crédito, licença e fonte depois da legenda', () => {
+    const { figuras, erros } = parseFiguras(
+      '/a.jpg | Foto | 1200 x 800 | Legenda | Fulano | CC BY-SA 4.0 | https://commons.wikimedia.org/x',
+      dims,
+    );
+    expect(erros).toEqual([]);
+    expect(figuras[0]).toEqual({
+      src: '/a.jpg',
+      alt: 'Foto',
+      largura: 1200,
+      altura: 800,
+      legenda: 'Legenda',
+      credito: 'Fulano',
+      licenca: 'CC BY-SA 4.0',
+      fonte: 'https://commons.wikimedia.org/x',
+    });
+  });
+
+  it('legenda vazia com crédito, e fonte opcional', () => {
+    const { figuras } = parseFiguras('/a.jpg | Foto | 10 x 5 | | Fulano | CC0', dims);
+    expect(figuras[0]).toEqual({
+      src: '/a.jpg',
+      alt: 'Foto',
+      largura: 10,
+      altura: 5,
+      legenda: '',
+      credito: 'Fulano',
+      licenca: 'CC0',
+    });
+  });
+
+  it('linhas antigas (até 4 colunas, mesmo com barra na legenda) não ganham campos novos', () => {
+    const { figuras } = parseFiguras('/a.png | A | 10 x 5 | Leg | com barra', dims);
+    expect(figuras[0]).toEqual({
+      src: '/a.png',
+      alt: 'A',
+      largura: 10,
+      altura: 5,
+      legenda: 'Leg|com barra',
+    });
+    expect(Object.keys(figuras[0])).not.toContain('credito');
+  });
+
+  it('crédito sem licença gera aviso', () => {
+    const { erros } = parseFiguras('/a.jpg | Foto | 10 x 5 | L | Fulano | ', dims);
+    expect(erros[0]).toContain('sem licença');
+  });
+});

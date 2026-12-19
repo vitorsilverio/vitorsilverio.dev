@@ -153,6 +153,16 @@ obrigatórios, dimensões intrínsecas do arquivo), `legenda`, `prioridade` (só
 ```
 ````
 
+Foto de terceiros leva crédito: colunas opcionais depois da legenda, `crédito | licença | fonte`
+(atributos `credito`, `licenca`, `fonte`; só valem com pelo menos legenda, crédito e licença, e
+legenda vazia é permitida). Sem crédito = imagem do autor. Linhas antigas, com até 4 colunas, não mudam.
+
+````markdown
+```figura
+/assets/artigos/led/led.jpg | LED vermelho de 5 mm | 1200 x 800 | LED de 5 mm. | Fulano | CC BY-SA 4.0 | https://commons.wikimedia.org/...
+```
+````
+
 `![alt](src)` também vira `<app-figura>` quando o arquivo é encontrado (em `public/`, ao lado
 do `.md` ou em `<slug>-exemplos/img/`); o título (`"..."`) vira a legenda. Se o arquivo não for
 achado, o gerador **avisa** e deixa um `<img>` simples: troque pela cerca ` ```figura ` com
@@ -320,6 +330,69 @@ vira um termo clicável com a definição da própria tabela. Regras (em `glossa
 Controle por
 artigo: `data-glossario="nao"` numa `<tr>` da tabela tira o termo, `data-glossario="sim"` força um
 termo genérico, e `data-glossario="nao"` em qualquer elemento do texto exclui o que está dentro dele.
+
+## Esquemas elétricos (`circuito`) e fichas de componente (`componente`)
+
+Os desenhos vêm do [schemdraw](https://schemdraw.readthedocs.io/) 0.23 (licença MIT), que roda **só em
+Docker** (`docker/schemdraw/`: Python 3.13, `--network none --read-only`, usuário não-root). O
+gerador lê o código do desenho e devolve o SVG inline; os componentes Angular são `app-esquema` e
+`app-componente` (`src/app/shared/esquema/`, `…/componente/`), importados automaticamente.
+
+**Cache:** cada SVG fica em `scripts/cache/esquemas/<sha256 de código + estilo + versão>.svg`,
+**versionado no git**. Com cache o gerador não precisa do Docker (nem o deploy). Sem cache, o
+gerador chama o container; sem Docker ou sem a imagem, ele **avisa** com o comando
+`npm run esquema:imagem` (constrói `vitorsilverio-schemdraw:0.23`) e ignora o bloco. Ao mudar a
+versão do schemdraw ou o `desenha.py`, mude `VERSAO_SCHEMDRAW`/`VERSAO_CACHE` em `scripts/lib/circuito.mjs`
+(invalida o cache). Commite os SVGs novos junto com o artigo. O cache é gravado mesmo em `--dry-run`
+(arquivo endereçado pelo conteúdo, idempotente).
+
+**Circuito.** Linha de abertura = título; antes de `---`, `resumo` (obrigatório: texto equivalente do
+desenho; sem ele o gerador avisa e põe um genérico) e `estilo` (`iec`, padrão: IEC 60617, usado no
+Brasil; ou `ansi`: IEEE/ANSI, resistor em zigue-zague). Depois de `---`, código schemdraw que usa
+`d` (Drawing) e `elm`:
+
+````markdown
+```circuito Divisor de tensão
+resumo: Fonte de 9 V em série com R1 de 10 kΩ e R2 de 4,7 kΩ; a saída é medida sobre R2.
+estilo: iec
+---
+d += (V := elm.SourceV().up().label('9 V'))
+d += elm.Resistor().right().label('R1\n10 kΩ')
+d += elm.Dot().label('Vsaída', loc='right')
+d += elm.Resistor().down().label('R2\n4,7 kΩ')
+d += elm.Line().left().tox(V.start)
+```
+````
+
+Saída: `<app-esquema titulo resumo><svg viewBox style="--es-w:NNNpx" aria-hidden="true" focusable="false" class="esquema-svg">…</svg></app-esquema>`.
+O gerador pós-processa o SVG: preto vira `currentColor` (acompanha o tema), só `viewBox` (sem
+width/height; a largura natural vai em `--es-w` = largura do viewBox x 1,15 px, que deixa a fonte de 14 unidades do schemdraw em ~16 px; o CSS usa `width: var(--es-w)` com `max-width: 100%`, então o desenho nunca amplia além disso, encolhe em painel estreito e fica centralizado), ids prefixados por esquema, texto continua `<text>` (não vira path), `{`, `}` e `@`
+escapados para o template. Erro de Python (elemento inexistente, sintaxe) aparece como aviso com a
+última linha do erro do schemdraw.
+
+**Componente.** Ficha de um componente: símbolo desenhado sozinho (IEC e ANSI), foto, pinos e descrição.
+Linha de abertura = nome. Metadados: `simbolo` (nome de um elemento do schemdraw, obrigatório; só o
+identificador, ex.: `Resistor`, `LED`), `foto` (opcional: `src | alt | largura x altura | autor |
+licença | fonte`, dimensões vazias = lidas do arquivo, sem autor = foto do próprio autor) e `pinos`
+(opcional: `Nome: descrição ; Nome: descrição`). Depois de `---`, a descrição em Markdown inline
+(parágrafos separados por linha em branco):
+
+````markdown
+```componente LED
+simbolo: LED
+foto: /assets/artigos/<slug>/led.jpg | LED vermelho de 5 mm, perna longa à esquerda | 1200 x 800 | Fulano | CC BY-SA 4.0 | https://commons.wikimedia.org/...
+pinos: Ânodo (A): perna mais longa, lado + ; Cátodo (K): perna curta, lado chanfrado
+---
+Diodo que emite luz quando a corrente passa do ânodo para o cátodo.
+```
+````
+
+Saída: `<app-componente nome foto fotoAlt [fotoLargura] [fotoAltura] credito licenca fonte>` com
+`<svg simbolo-iec>`, `<svg simbolo-ansi>` (omitido quando idêntico ao IEC), `<div descricao>` e
+`<dl pinos>`. Comportamento dos componentes: `app-esquema` pinta o `<svg>` filho direto (o CSS usa `.es-painel > svg`, então o gerador nunca põe wrapper); `app-componente` só mostra foto e crédito se `foto`, `fotoLargura` e `fotoAltura` vierem juntos (o gerador lê as dimensões do arquivo quando a cerca deixa "largura x altura" vazio e emite sempre as duas, ou descarta a foto com aviso); o símbolo ANSI, `[descricao]` e `[pinos]` são opcionais e omitidos quando ausentes. O crédito é do `app-credito` compartilhado (também usado por `app-figura` via `credito`, `licenca`, `fonte`): sem `credito` aparece "Foto: Vítor Silvério"; com `credito`, o nome liga à `fonte` em nova aba, seguido da licença.
+
+Limitação do schemdraw: o estilo só muda os elementos que têm variante (conferidos:
+`Resistor`, `Potentiometer`, `Fuse`; os demais, como `SourceV`, `Capacitor`, `LED`, `Diode`, saem iguais); o resto sai igual nos dois e a ficha mostra só o IEC.
 
 ## Gráficos (`app-grafico`)
 

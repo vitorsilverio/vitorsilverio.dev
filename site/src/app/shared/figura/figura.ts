@@ -1,5 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
+import { Credito } from '../credito/credito';
 
 /**
  * Figura de artigo: `<figure>` + imagem + `<figcaption>`. Uso no template de um post:
@@ -28,7 +29,7 @@ import { Component, computed, input } from '@angular/core';
  */
 @Component({
   selector: 'app-figura',
-  imports: [NgOptimizedImage],
+  imports: [NgOptimizedImage, Credito],
   templateUrl: './figura.html',
   styleUrl: './figura.css',
 })
@@ -43,6 +44,10 @@ export class Figura {
   readonly altura = input.required<number>();
   /** Legenda visível (opcional). */
   readonly legenda = input('');
+  /** Crédito da imagem (opcional): linha "Foto: crédito · licença" abaixo da figura. */
+  readonly credito = input('');
+  readonly licenca = input('');
+  readonly fonte = input('');
   /** Imagem acima da dobra: carrega já, sem lazy. */
   readonly prioridade = input(false);
 

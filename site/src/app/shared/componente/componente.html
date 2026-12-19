@@ -1,0 +1,38 @@
+<section class="cp" [attr.aria-label]="'Componente: ' + nome()">
+  <p class="cp-nome">{{ nome() }}</p>
+  <div class="cp-midia">
+    <figure class="cp-fig cp-simbolo">
+      <div class="cp-svg"><ng-content select="[simbolo-iec]" /></div>
+      <figcaption>Símbolo IEC 60617 (usado no Brasil, ABNT)</figcaption>
+    </figure>
+    <figure class="cp-fig cp-simbolo cp-ansi">
+      <div class="cp-svg"><ng-content select="[simbolo-ansi]" /></div>
+      <figcaption>Símbolo ANSI/IEEE (americano)</figcaption>
+    </figure>
+    @if (temFoto()) {
+      <figure class="cp-fig cp-foto">
+        <a
+          class="cp-link"
+          [href]="foto()"
+          target="_blank"
+          rel="noopener"
+          title="Abrir a foto original em outra aba"
+        >
+          <img
+            class="cp-img"
+            [ngSrc]="foto()"
+            [width]="fotoLargura()"
+            [height]="fotoAltura()"
+            [alt]="fotoAlt()"
+          />
+          <span class="cp-sr">(abre a foto original em outra aba)</span>
+        </a>
+        <figcaption>
+          <app-credito [credito]="credito()" [licenca]="licenca()" [fonte]="fonte()" />
+        </figcaption>
+      </figure>
+    }
+  </div>
+  <div class="cp-texto"><ng-content select="[descricao]" /></div>
+  <div class="cp-pinos"><ng-content select="[pinos]" /></div>
+</section>
