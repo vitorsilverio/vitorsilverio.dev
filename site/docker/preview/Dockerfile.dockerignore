@@ -1,0 +1,5 @@
+*
+!scripts/package.json
+!scripts/preview-serve.ts
+!scripts/preview-build.ts
+!scripts/lib/preview.ts

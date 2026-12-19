@@ -15,6 +15,11 @@
     "prompts": "node scripts/gen-prompts.mjs",
     "migra-blocos": "node scripts/migra-blocos.mjs",
     "metricas": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/ga-metricas.ts",
+    "leitor": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/leitor.ts",
+    "leitor:docker": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/leitor-docker.ts",
+    "leitor:login": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/leitor-docker.ts --login",
+    "preview:docker": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/preview.ts",
+    "leitor:url": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/leitor-url.ts",
     "indexar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/indexar.ts",
     "tendencias": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/tendencias.ts"
   },

@@ -1,0 +1,8 @@
+# Só os scripts do leitor entram na imagem; o resto (e os rascunhos confidenciais) fica de fora.
+*
+!scripts/package.json
+!scripts/leitor.ts
+!scripts/lib/leitor.ts
+!scripts/lib/qr.ts
+!scripts/lib/preview.ts
+!docker/leitor/vigia.sh

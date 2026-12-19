@@ -1,0 +1,81 @@
+# Leitor de rascunhos com nó próprio do Tailscale: o celular (app Tailscale na mesma conta) abre
+# http://<IP do nó>:4400. NENHUMA porta é publicada no host; só a tailnet alcança o leitor.
+#   npm run leitor:docker     (em site/)   sobe tudo
+#   npm run leitor:url                      mostra a URL e o QR
+# Login do nó (a chave TS_AUTHKEY só vale para o PRIMEIRO login; depois a identidade fica no volume
+# "tailscale" e a chave é ignorada. Chaves de uso único de outros projetos não servem aqui):
+#   1) sem chave: npm run leitor:login   mostra a URL de login (sem expirar) e espera você abrir.
+#   2) com chave: copie .env.example para .env e preencha TS_AUTHKEY (reutilizável, do painel).
+# Rede: o leitor usa a rede do contêiner tailscale. Se o tailscale reinicia, o leitor perde essa rede;
+# o vigia.sh do leitor detecta e sai com erro, e o "restart: unless-stopped" o religa na rede nova.
+# npm run leitor:docker sempre recria o leitor depois do tailscale.
+services:
+  tailscale:
+    image: tailscale/tailscale:stable
+    restart: unless-stopped
+    hostname: vitorsilverio-leitor
+    environment:
+      TS_AUTHKEY: ${TS_AUTHKEY:-}
+      TS_HOSTNAME: vitorsilverio-leitor
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_USERSPACE: "true"
+      TS_ACCEPT_DNS: "false"
+    volumes:
+      - tailscale:/var/lib/tailscale
+
+  leitor:
+    build:
+      context: ../..
+      dockerfile: docker/leitor/Dockerfile
+    image: vitorsilverio-leitor:local
+    restart: unless-stopped
+    network_mode: service:tailscale
+    depends_on:
+      - tailscale
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ../../proximos-artigos:/dados/proximos-artigos:ro
+      - ../../../DOCS:/dados/DOCS:ro
+
+  # Prévia do site (npm run preview:docker): servidor estático na porta 4500 do mesmo nó, só na tailnet.
+  # Lê o build de /out (volume escrito pelo "construtor"); nunca vê o repositório.
+  preview:
+    build:
+      context: ../..
+      dockerfile: docker/preview/Dockerfile
+    image: vitorsilverio-preview:local
+    restart: unless-stopped
+    network_mode: service:tailscale
+    depends_on:
+      - tailscale
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      PREVIEW_ROOT: /out/atual
+    volumes:
+      - preview-out:/out:ro
+
+  # Constrói a prévia numa CÓPIA do repositório (montado somente leitura; segredos e rascunhos
+  # não pedidos ficam de fora). Só roda sob demanda: docker compose run --rm construtor.
+  construtor:
+    image: vitorsilverio-preview:local
+    profiles: [build]
+    command: ["node", "scripts/preview-build.ts"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      PREVIEW_DRAFTS: ""
+    volumes:
+      # PREVIEW_SITE/PREVIEW_DOCS (opção --origem do preview) trocam a árvore lida; sempre :ro.
+      - ${PREVIEW_SITE:-../..}:/repo/site:ro
+      - ${PREVIEW_DOCS:-../../../DOCS}:/repo/DOCS:ro
+      - preview-out:/out
+      - preview-node-modules:/work/site/node_modules
+
+volumes:
+  tailscale:
+  preview-out:
+  preview-node-modules:

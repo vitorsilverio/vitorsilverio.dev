@@ -1,0 +1,2 @@
+# Nunca versionar a chave do Tailscale.
+.env
