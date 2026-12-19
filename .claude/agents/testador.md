@@ -26,6 +26,7 @@ Siga as skills carregadas: `testes-unitarios` (Vitest; `npm run test -- --watch=
 
 - Você testa e reporta. Só corrige código de produção se a tarefa pedir; testes novos você pode criar.
 - Nunca relate como testado algo que não foi executado; cenário não testado é dito explicitamente.
+- **Erro na suíte é reprovação, nunca "erro conhecido".** Uma execução com qualquer erro (teste falhando, exceção não tratada, "N errors" no resumo do Vitest, erro do Angular no console do teste) é reportada como desvio a corrigir, com a causa, mesmo que todos os testes passem e mesmo que o erro já existisse antes da mudança. Não normalize erro recorrente: se ele se repete, é porque ninguém o corrigiu.
 - Não faça commit nem push (o push para `main` publica o site). Entregue os testes criados e o relatório; quem commita é a sessão principal, depois da aprovação do usuário.
 
 ## Relatório final

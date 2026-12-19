@@ -308,6 +308,25 @@ describe('Grafico', () => {
       expect(falso.dispostas).toBe(true);
     });
 
+    it('não falha nem cria o gráfico se o componente for destruído antes de o ECharts carregar', async () => {
+      const f = await montar({ atrasar: true });
+      expect(liberar).not.toBeNull();
+      const rejeicoes: unknown[] = [];
+      const ouvinte = (motivo: unknown) => rejeicoes.push(motivo);
+      // jsdom não tem tipos do Node; o processo do Vitest é onde a rejeição não tratada aparece.
+      const proc = (globalThis as unknown as { process: { on(e: string, f: (m: unknown) => void): void; off(e: string, f: (m: unknown) => void): void } }).process;
+      proc.on('unhandledRejection', ouvinte);
+      try {
+        f.destroy();
+        liberar!();
+        await new Promise((r) => setTimeout(r, 20));
+      } finally {
+        proc.off('unhandledRejection', ouvinte);
+      }
+      expect(rejeicoes).toEqual([]); // antes da correção: NG0911 (onDestroy num DestroyRef destruído)
+      expect(falso.opcoes).toHaveLength(0);
+    });
+
     it('prefers-reduced-motion desliga a animação', async () => {
       vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce') }));
       await montar();

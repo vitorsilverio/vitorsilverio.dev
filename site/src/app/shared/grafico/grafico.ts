@@ -333,6 +333,8 @@ export class Grafico implements OnInit {
     } catch {
       return; // sem rede: ficam o SVG estático, a legenda e a tabela
     }
+    // Destruído durante o download: onDestroy num DestroyRef destruído lança NG0911.
+    if (this.destroyRef.destroyed) return;
     const vivo = this.vivoEl()?.nativeElement;
     const area = this.areaEl()?.nativeElement;
     if (!vivo || !area || this.chart) return;
