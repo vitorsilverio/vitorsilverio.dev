@@ -24,62 +24,52 @@ import { Traducao } from '../../../shared/traducao/traducao';
 <app-linha-do-tempo titulo="Do JIT experimental à retirada do PEP 836">
 <ol role="list">
   <li>
-    <time class="lt-data" datetime="2024-04-11">11 abr. 2024</time>
-    <strong class="lt-titulo">PEP 744, <span lang="en">JIT Compilation</span></strong>
+    <time class="lt-data" datetime="2024-04-11">11 abr. 2024</time>&ngsp;<strong class="lt-titulo">PEP 744, <span lang="en">JIT Compilation</span></strong>
     <p class="lt-desc">Brandt Bucher e Savannah Ostrowski documentam o JIT experimental, com alvo no Python 3.13.</p>
     <a class="lt-fonte" href="https://peps.python.org/pep-0744/" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de PEP 744, :en[JIT Compilation] (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2025-07-05">5 jul. 2025</time>
-    <strong class="lt-titulo">Ken Jin: <app-traducao><span lang="en">CPython 3.13&#39;s JIT is slow</span><span data-traducao>o JIT do CPython 3.13 é lento</span></app-traducao></strong>
+    <time class="lt-data" datetime="2025-07-05">5 jul. 2025</time>&ngsp;<strong class="lt-titulo">Ken Jin: <app-traducao><span lang="en">CPython 3.13&#39;s JIT is slow</span><span data-traducao>o JIT do CPython 3.13 é lento</span></app-traducao></strong>
     <p class="lt-desc">Um dos autores do JIT escreve que, com o Clang 20, o JIT é quase sempre mais lento que o interpretador.</p>
     <a class="lt-fonte" href="https://fidget-spinner.github.io/posts/jit-reflections.html" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Ken Jin: :en[CPython 3.13's JIT is slow]&#123;o JIT do CPython 3.13 é lento&#125; (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-03-17">17 mar. 2026</time>
-    <strong class="lt-titulo">Ken Jin: <app-traducao><span lang="en">Python 3.15&#39;s JIT is now back on track</span><span data-traducao>o JIT do Python 3.15 está de volta aos trilhos</span></app-traducao></strong>
+    <time class="lt-data" datetime="2026-03-17">17 mar. 2026</time>&ngsp;<strong class="lt-titulo">Ken Jin: <app-traducao><span lang="en">Python 3.15&#39;s JIT is now back on track</span><span data-traducao>o JIT do Python 3.15 está de volta aos trilhos</span></app-traducao></strong>
     <p class="lt-desc">Com o 3.15 em alfa, o JIT aparece mais rápido que o interpretador em alguns cenários.</p>
     <a class="lt-fonte" href="https://fidget-spinner.github.io/posts/jit-on-track.html" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Ken Jin: :en[Python 3.15's JIT is now back on track]&#123;o JIT do Python 3.15 está de volta aos trilhos&#125; (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-06-05">5 jun. 2026</time>
-    <strong class="lt-titulo">O Steering Council congela o JIT</strong>
+    <time class="lt-data" datetime="2026-06-05">5 jun. 2026</time>&ngsp;<strong class="lt-titulo">O Steering Council congela o JIT</strong>
     <p class="lt-desc">Congela recursos, otimizações e trabalho de desempenho na <code>main</code>; pede um PEP standards-track em seis meses, senão o JIT sai.</p>
     <a class="lt-fonte" href="https://discuss.python.org/t/an-announcement-from-the-steering-council-regarding-the-jit-project/107638" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de O Steering Council congela o JIT (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-07-02">2 jul. 2026</time>
-    <strong class="lt-titulo">PEP 836, <span lang="en">JIT Go Brrr</span>, criado</strong>
+    <time class="lt-data" datetime="2026-07-02">2 jul. 2026</time>&ngsp;<strong class="lt-titulo">PEP 836, <span lang="en">JIT Go Brrr</span>, criado</strong>
     <p class="lt-desc">Savannah Ostrowski, Ken Jin e Brandt Bucher propõem o caminho para um JIT suportado.</p>
     <a class="lt-fonte" href="https://peps.python.org/pep-0836/" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de PEP 836, :en[JIT Go Brrr], criado (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-09-21">21 set. 2026</time>
-    <strong class="lt-titulo">Parecer do conselho sobre o PEP</strong>
+    <time class="lt-data" datetime="2026-09-21">21 set. 2026</time>&ngsp;<strong class="lt-titulo">Parecer do conselho sobre o PEP</strong>
     <p class="lt-desc">Thomas Wouters posta, em nome do conselho, as preocupações com memória, plataformas, diferenças observáveis, segurança e compatibilidade.</p>
     <a class="lt-fonte" href="https://discuss.python.org/t/pep-836-jit-go-brrr-the-path-to-a-supported-jit-compiler-for-cpython/108010/53" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Parecer do conselho sobre o PEP (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-09">9 out. 2026</time>
-    <strong class="lt-titulo">Python 3.15 lançado</strong>
+    <time class="lt-data" datetime="2026-10-09">9 out. 2026</time>&ngsp;<strong class="lt-titulo">Python 3.15 lançado</strong>
     <p class="lt-desc">A página de documentação do 3.15 indica essa data de lançamento.</p>
     <a class="lt-fonte" href="https://docs.python.org/3.15/whatsnew/3.15.html" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Python 3.15 lançado (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-19">19 out. 2026</time>
-    <strong class="lt-titulo">Os autores retiram o PEP 836</strong>
+    <time class="lt-data" datetime="2026-10-19">19 out. 2026</time>&ngsp;<strong class="lt-titulo">Os autores retiram o PEP 836</strong>
     <p class="lt-desc">Savannah Ostrowski posta a retirada; o campo Resolution do PEP aponta para esse post.</p>
     <a class="lt-fonte" href="https://discuss.python.org/t/pep-836-jit-go-brrr-the-path-to-a-supported-jit-compiler-for-cpython/108010/57" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Os autores retiram o PEP 836 (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-20">20 out. 2026</time>
-    <strong class="lt-titulo">Brett Cannon sobre o que vem depois</strong>
+    <time class="lt-data" datetime="2026-10-20">20 out. 2026</time>&ngsp;<strong class="lt-titulo">Brett Cannon sobre o que vem depois</strong>
     <p class="lt-desc">Diz que um PEP alternativo é improvável, porque quem tocava o JIT era autor ou colaborador do PEP.</p>
     <a class="lt-fonte" href="https://discuss.python.org/t/pep-836-jit-go-brrr-the-path-to-a-supported-jit-compiler-for-cpython/108010/63" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Brett Cannon sobre o que vem depois (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-26">26 out. 2026</time>
-    <strong class="lt-titulo">LWN: <app-traducao><span lang="en">Python&#39;s experimental JIT to be removed</span><span data-traducao>o JIT experimental do Python será removido</span></app-traducao></strong>
+    <time class="lt-data" datetime="2026-10-26">26 out. 2026</time>&ngsp;<strong class="lt-titulo">LWN: <app-traducao><span lang="en">Python&#39;s experimental JIT to be removed</span><span data-traducao>o JIT experimental do Python será removido</span></app-traducao></strong>
     <p class="lt-desc">Joe Brockmeier relata a retirada e a remoção esperada no começo do ciclo do 3.16.</p>
     <a class="lt-fonte" href="https://lwn.net/SubscriberLink/1102102/0c00e4d550f25f8c/" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de LWN: :en[Python's experimental JIT to be removed]&#123;o JIT experimental do Python será removido&#125; (abre em nova aba)</span></a>
   </li>
@@ -183,7 +173,7 @@ import { Traducao } from '../../../shared/traducao/traducao';
 <blockquote>
 <p><app-traducao><span lang="en">We don&#39;t want a JIT whose design is tied to a specific platform.</span><span data-traducao>Não queremos um JIT cujo projeto esteja amarrado a uma plataforma específica.</span></app-traducao></p>
 </blockquote>
-<p>A evidência está no próprio repositório. A <em>issue</em> <a href="https://github.com/python/cpython/issues/159612" target="_blank" rel="noopener">159612</a>, aberta em 17 de outubro, registra que o job de CI <app-traducao><span lang="en">Tail calling interpreter &amp; JIT</span><span data-traducao>interpretador com tail calls e JIT</span></app-traducao> estoura 60 minutos no macOS x86_64 por causa da compilação do LLVM a partir do código-fonte; a correção (PR 160033) <strong>tirou o macOS x86_64 do CI de JIT</strong>, e foi levada às versões 3.14 e 3.15. Os números do PEP também mostram a diferença entre plataformas, de 4,7% a 12,6%.</p>
+<p>A evidência está no próprio repositório. A <em>issue</em>&ngsp;<a href="https://github.com/python/cpython/issues/159612" target="_blank" rel="noopener">159612</a>, aberta em 17 de outubro, registra que o job de CI <app-traducao><span lang="en">Tail calling interpreter &amp; JIT</span><span data-traducao>interpretador com tail calls e JIT</span></app-traducao> estoura 60 minutos no macOS x86_64 por causa da compilação do LLVM a partir do código-fonte; a correção (PR 160033) <strong>tirou o macOS x86_64 do CI de JIT</strong>, e foi levada às versões 3.14 e 3.15. Os números do PEP também mostram a diferença entre plataformas, de 4,7% a 12,6%.</p>
 <p><strong>Diferenças observáveis.</strong> O PEP prometia comportamento indistinguível de um build sem JIT:</p>
 <blockquote>
 <p><app-traducao><span lang="en">overly optimistic about the semantically observable difference with the JIT enabled</span><span data-traducao>otimista demais sobre a diferença semanticamente observável com o JIT ligado</span></app-traducao></p>
@@ -316,7 +306,7 @@ bloco ARM ainda no cache? false</span></code></pre>
 <p>Medi um subconjunto pequeno com o <code>pyperformance</code> (a suíte oficial de benchmarks do Python) dentro do container do <code>yes-off</code> da seção anterior. Isto <strong>não</strong> é uma medição do JIT do CPython em geral; é um exemplo reproduzível, com o contexto completo:</p>
 <ul>
 <li><strong>Máquina:</strong> container Docker Linux x86-64 (Docker Desktop), sem isolamento de CPU nem ajuste fino de ruído.</li>
-<li><strong>Build:</strong> CPython 3.15.2 compilado com Clang 21.1.8, <strong>sem</strong> <code>--enable-optimizations</code>, sem LTO e sem o interpretador com <em>tail calls</em>. A linha de base é, portanto, um interpretador menos otimizado do que o do manual.</li>
+<li><strong>Build:</strong> CPython 3.15.2 compilado com Clang 21.1.8, <strong>sem</strong>&ngsp;<code>--enable-optimizations</code>, sem LTO e sem o interpretador com <em>tail calls</em>. A linha de base é, portanto, um interpretador menos otimizado do que o do manual.</li>
 <li><strong>Ferramentas:</strong> pyperformance 1.14.0, pyperf 2.10.0, opção <code>--fast</code>, benchmarks <code>richards</code>, <code>nbody</code> e <code>spectral_norm</code>, uma execução de cada lado.</li>
 <li><strong>Linha de base:</strong> o <strong>mesmo binário</strong> com <code>PYTHON_JIT=0</code>, contra <code>PYTHON_JIT=1</code>.</li>
 </ul>

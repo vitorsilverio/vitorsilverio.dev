@@ -25,44 +25,37 @@ import { Traducao } from '../../../shared/traducao/traducao';
 <app-linha-do-tempo titulo="Do commit à lista da CISA">
 <ol role="list">
   <li>
-    <time class="lt-data" datetime="2026-02-27">27 fev. 2026</time>
-    <strong class="lt-titulo">A correção entra no repositório do Brotli</strong>
+    <time class="lt-data" datetime="2026-02-27">27 fev. 2026</time>&ngsp;<strong class="lt-titulo">A correção entra no repositório do Brotli</strong>
     <p class="lt-desc">O commit &quot;Detect and report invalid stream earlier&quot; entra no ramo principal do google/brotli, sem aviso de segurança.</p>
     <a class="lt-fonte" href="https://github.com/google/brotli/commit/0ed4268a4401abcb44720963" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de A correção entra no repositório do Brotli (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-16">16 out. 2026</time>
-    <strong class="lt-titulo">O CVE é reservado</strong>
+    <time class="lt-data" datetime="2026-10-16">16 out. 2026</time>&ngsp;<strong class="lt-titulo">O CVE é reservado</strong>
     <p class="lt-desc">Registro do CVE-2026-111497, atribuído pelo Google.</p>
     <a class="lt-fonte" href="https://cveawg.mitre.org/api/cve/CVE-2026-111497" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de O CVE é reservado (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-21">21 out. 2026</time>
-    <strong class="lt-titulo">Node.js e Brotli publicam as versões corrigidas</strong>
+    <time class="lt-data" datetime="2026-10-21">21 out. 2026</time>&ngsp;<strong class="lt-titulo">Node.js e Brotli publicam as versões corrigidas</strong>
     <p class="lt-desc">Node 22.23.4, 24.22.1 e 26.12.1, com o aviso &quot;Node.js Brotli decoder out-of-bounds write permits remote code execution&quot;, severidade High. O Brotli 1.2.1 sai no mesmo dia.</p>
     <a class="lt-fonte" href="https://nodejs.org/en/blog/vulnerability/october-2026-security-releases" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Node.js e Brotli publicam as versões corrigidas (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-22">22 out. 2026</time>
-    <strong class="lt-titulo">O CVE é publicado</strong>
+    <time class="lt-data" datetime="2026-10-22">22 out. 2026</time>&ngsp;<strong class="lt-titulo">O CVE é publicado</strong>
     <p class="lt-desc">Registro público no CVE Program e no NVD; o pacote Brotli 1.2.1 chega ao PyPI. A Imperva publica a análise que batiza a falha de Node2Shell.</p>
     <a class="lt-fonte" href="https://www.imperva.com/blog/node2shell-from-brotli-data-to-remote-code-execution/" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de O CVE é publicado (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-23">23 out. 2026</time>
-    <strong class="lt-titulo">Outros fornecedores avisam</strong>
+    <time class="lt-data" datetime="2026-10-23">23 out. 2026</time>&ngsp;<strong class="lt-titulo">Outros fornecedores avisam</strong>
     <p class="lt-desc">Advisory crítico do Envoy no GitHub; aviso Debian DLA-4855-1 para o pacote brotli.</p>
     <a class="lt-fonte" href="https://lists.debian.org/debian-lts-announce/2026/10/msg00049.html" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Outros fornecedores avisam (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-25">25 out. 2026</time>
-    <strong class="lt-titulo">Microsoft avisa sobre o .NET</strong>
+    <time class="lt-data" datetime="2026-10-25">25 out. 2026</time>&ngsp;<strong class="lt-titulo">Microsoft avisa sobre o .NET</strong>
     <p class="lt-desc">.NET 8.0.33, 9.0.22 e 10.0.14, severidade High, CVSS 3.1 de 8,1.</p>
     <a class="lt-fonte" href="https://github.com/dotnet/announcements/issues/494" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Microsoft avisa sobre o .NET (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-27">27 out. 2026</time>
-    <strong class="lt-titulo">A CISA inclui o CVE no KEV</strong>
+    <time class="lt-data" datetime="2026-10-27">27 out. 2026</time>&ngsp;<strong class="lt-titulo">A CISA inclui o CVE no KEV</strong>
     <p class="lt-desc">Prazo de correção: 10 de novembro de 2026. O NVD passa a mostrar os campos da CISA e continua em análise.</p>
     <a class="lt-fonte" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de A CISA inclui o CVE no KEV (abre em nova aba)</span></a>
   </li>

@@ -89,7 +89,7 @@ instrução e o mnemônico que o <code>arm-none-eabi-as</code> gerou a partir do
     />
 <p>Quatro pontos que não aparecem só lendo o fonte:</p>
 <ul>
-<li><strong><code>bxle lr</code> é condicional, não um <code>if</code> escondido.</strong> <code>BX</code> aceita o mesmo sufixo de
+<li><strong><code>bxle lr</code> é condicional, não um <code>if</code> escondido.</strong>&ngsp;<code>BX</code> aceita o mesmo sufixo de
 condição de qualquer instrução ARM (o <a routerLink="/artigos/anatomia-instrucao-arm">campo <code>cond</code></a>
 (tabela de condições na seção A8.3 do manual da arquitetura) que ocupa os 4 bits mais altos da palavra). Um <em lang="en">nibble</em> é meio byte — 4 bits, exatamente
 o tamanho de um dígito hexadecimal — então dá pra ler o campo <code>cond</code> direto no primeiro

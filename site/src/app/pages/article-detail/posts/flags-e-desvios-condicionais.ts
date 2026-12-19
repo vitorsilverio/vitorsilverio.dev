@@ -280,7 +280,7 @@ cmp r0=-2147483648, r1=1 -&gt; N=0 Z=0 C=1 V=1 | GE=false LT=true HS=true LO=fal
 cmp r0=7, r1=3 -&gt; N=0 Z=0 C=1 V=0 | GE=true LT=false HS=true LO=false</code></pre>
     <ul>
       <li>
-        <strong>Linha 1.</strong> <code>2147483647 − (−1)</code> daria
+        <strong>Linha 1.</strong>&ngsp;<code>2147483647 − (−1)</code> daria
         <code>2147483648</code>, que não cabe em 32 bits com sinal: o
         resultado vira <code>0x80000000</code> (<code>N = 1</code>) e
         <code>V = 1</code>. Como <code>N == V</code>, o <code>GE</code> vale:
@@ -288,7 +288,7 @@ cmp r0=7, r1=3 -&gt; N=0 Z=0 C=1 V=0 | GE=true LT=false HS=true LO=false</code><
         resultado pareça negativo.
       </li>
       <li>
-        <strong>Linha 2.</strong> <code>−2147483648 − 1</code> também estoura:
+        <strong>Linha 2.</strong>&ngsp;<code>−2147483648 − 1</code> também estoura:
         o resultado vira <code>0x7FFFFFFF</code> (<code>N = 0</code>) e
         <code>V = 1</code>. <code>N ≠ V</code>, então <code>LT</code> vale
         (com sinal, −2147483648 é menor que 1).

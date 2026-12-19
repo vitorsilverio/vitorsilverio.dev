@@ -39,7 +39,7 @@ import { Nota } from '../../../shared/nota/nota';
       <strong>O que você precisa:</strong> JDK 25 ou mais novo; o
       <code>armbox.jar</code> (gerado com <code>mvn package</code> no
       <a href="https://github.com/vitorsilverio/armbox" target="_blank" rel="noopener">repositório do arm-box</a>)
-      com o <code>arm-jitter</code> <strong>1.5.0 ou mais novo</strong>; os
+      com o <code>arm-jitter</code>&ngsp;<strong>1.5.0 ou mais novo</strong>; os
       exemplos linkados no texto, que já vêm montados (o toolchain ARM,
       <code>arm-none-eabi-as</code>/<code>ld</code>/<code>objdump</code> do
       devkitARM ou do Arm GNU Toolchain, só é necessário para remontá-los).

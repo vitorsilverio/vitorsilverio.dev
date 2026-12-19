@@ -115,7 +115,7 @@ msg_len <span class="token operator">=</span> . <span class="token operator">-</
       </li>
       <li>
         <code>mov r7, #4</code> + <code>svc #0</code> dispara a syscall. Repare que
-        <strong>não há</strong> <code>bx lr</code>: depois de
+        <strong>não há</strong>&ngsp;<code>bx lr</code>: depois de
         <code>exit</code> o processo termina.
       </li>
     </ul>

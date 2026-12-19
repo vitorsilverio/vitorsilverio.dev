@@ -183,6 +183,15 @@ Para os artigos já publicados: `npm run migra-blocos -- --dry-run` relata,
 (`scripts/lib/blocos.mjs`), então gerador e migração nunca divergem.
 
 
+## Espaço entre tags inline (`&ngsp;`)
+
+O Angular apaga nó de texto que só tem espaço: em `<strong>a</strong> <em>b</em>` o leitor veria "ab".
+O gerador troca esse espaço por `&ngsp;` (entidade do Angular que vira um espaço comum) entre duas
+tags inline, fora de `<pre>` (`scripts/lib/espacos.mjs`). Ao editar um post publicado à mão, escreva
+`</strong>&ngsp;<code>` nesses pontos ou rode `node scripts/espacos-posts.mjs [--dry-run] [slug.ts ...]`
+(idempotente).
+
+
 ## Enriquecimento automático do texto dos artigos (`appProse`)
 
 O contêiner `.prose` de `article-detail` usa a diretiva `ProseEnhance`

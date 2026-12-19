@@ -131,7 +131,7 @@ import { Nota } from '../../../shared/nota/nota';
       </tbody>
     </table></div>
     <p>
-      <strong>Dica:</strong> <code>BIC Rn, Rm, #mask</code> limpa os bits de
+      <strong>Dica:</strong>&ngsp;<code>BIC Rn, Rm, #mask</code> limpa os bits de
       <code>Rn</code> indicados por <code>mask</code>. Equivale a
       <code>Rn = Rn &amp; ~mask</code>.
     </p>
@@ -157,7 +157,7 @@ import { Nota } from '../../../shared/nota/nota';
       </tbody>
     </table></div>
     <p>
-      <strong>Detalhe:</strong> <code>MVN r0, #0</code> →
+      <strong>Detalhe:</strong>&ngsp;<code>MVN r0, #0</code> →
       <code>0xFFFFFFFF</code>. O imediato <code>#0</code> é guardado nos bits de
       "imediato modificado" da instrução (no ARM, um byte de 8 bits com uma rotação;
       no Thumb-2, os campos <code>i:imm3:imm8</code>), e a instrução inverte o
@@ -191,7 +191,7 @@ import { Nota } from '../../../shared/nota/nota';
       </tbody>
     </table></div>
     <p>
-      <strong>Nota:</strong> <code>TST</code> é uma instrução própria (não uma
+      <strong>Nota:</strong>&ngsp;<code>TST</code> é uma instrução própria (não uma
       pseudo-instrução do assembler): ela calcula o mesmo AND do <code>ANDS</code>,
       mas descarta o resultado e só atualiza as flags. No encoding Thumb-2
       <code>F010 0F04</code>, o campo <code>Rd</code> vale <code>1111</code>, valor
@@ -280,7 +280,7 @@ import { Nota } from '../../../shared/nota/nota';
       </tbody>
     </table></div>
     <p>
-      <strong>Ponto-chave:</strong> <code>LSLS</code>, <code>LSRS</code>,
+      <strong>Ponto-chave:</strong>&ngsp;<code>LSLS</code>, <code>LSRS</code>,
       <code>ASRS</code> com imediato são instruções de <strong>16 bits</strong> em
       Thumb — ocupam metade do espaço que ocupariam em ARM (32 bits). Isso é um
       ganho de densidade de código crucial em microcontroladores com Flash
@@ -289,7 +289,7 @@ import { Nota } from '../../../shared/nota/nota';
       <code>MOV r0, r1, ROR #8</code> — a mesma instrução <code>MOV</code> com o
       segundo operando rotacionado —, e o assembler gera <code>EA4F 2031</code>
       (ou <code>EA5F 2031</code> com o <code>S</code>, como na tabela). Existe,
-      porém, uma forma de 16 bits de <code>RORS</code> <strong>por
+      porém, uma forma de 16 bits de <code>RORS</code>&ngsp;<strong>por
       registrador</strong> (<code>RORS r0, r1</code> → <code>41C8</code>), em que
       a quantidade de bits vem de <code>r1</code>. No modo ARM, aliás, os
       shifts imediatos também são o <code>MOV</code> com operando deslocado

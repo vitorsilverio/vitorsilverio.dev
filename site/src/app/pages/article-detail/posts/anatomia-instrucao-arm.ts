@@ -83,7 +83,7 @@ import { Nota } from '../../../shared/nota/nota';
     </thead>
     <tbody role="rowgroup">
       <tr role="row"><th scope="row" role="rowheader" data-label="Encoding"><code>e28100ff</code></th><td role="cell" data-label="Instrução"><code>add r0, r1, #255</code></td><td role="cell" data-label="Bit(s) que mudou"><strong>I = 1</strong>; Operand2 = <code>0x0FF</code> (rotate 0, imm8 <code>0xFF</code>)</td></tr>
-      <tr role="row"><th scope="row" role="rowheader" data-label="Encoding"><code>e2810c3f</code></th><td role="cell" data-label="Instrução"><code>add r0, r1, #0x3F00</code></td><td role="cell" data-label="Bit(s) que mudou">I = 1; Operand2 = <code>0xC3F</code> → imm8 <code>0x3F</code> <strong>rotacionado à direita</strong> por <code>2×12 = 24</code> bits</td></tr>
+      <tr role="row"><th scope="row" role="rowheader" data-label="Encoding"><code>e2810c3f</code></th><td role="cell" data-label="Instrução"><code>add r0, r1, #0x3F00</code></td><td role="cell" data-label="Bit(s) que mudou">I = 1; Operand2 = <code>0xC3F</code> → imm8 <code>0x3F</code>&ngsp;<strong>rotacionado à direita</strong> por <code>2×12 = 24</code> bits</td></tr>
       <tr role="row"><th scope="row" role="rowheader" data-label="Encoding"><code>e0810182</code></th><td role="cell" data-label="Instrução"><code>add r0, r1, r2, lsl #3</code></td><td role="cell" data-label="Bit(s) que mudou">Operand2 = <code>0x182</code> → shift amount <code>00011</code> (3), tipo <code>00</code> (LSL), Rm <code>0010</code> (r2)</td></tr>
       <tr role="row"><th scope="row" role="rowheader" data-label="Encoding"><code>00810002</code></th><td role="cell" data-label="Instrução"><code>addeq r0, r1, r2</code></td><td role="cell" data-label="Bit(s) que mudou"><strong>cond = <code>0000</code></strong> (EQ) — só o primeiro nibble</td></tr>
       <tr role="row"><th scope="row" role="rowheader" data-label="Encoding"><code>e0910002</code></th><td role="cell" data-label="Instrução"><code>adds r0, r1, r2</code></td><td role="cell" data-label="Bit(s) que mudou"><strong>S = 1</strong> → bit 20 liga, o nibble vira <code>9</code></td></tr>
@@ -92,11 +92,11 @@ import { Nota } from '../../../shared/nota/nota';
 </div>
 <h2>O <code>Operand2</code> e o barrel shifter</h2>
 <p>Doze bits, dois formatos:</p>
-<p><strong>Imediato (I = 1):</strong> <code>rotate[11:8]</code> + <code>imm8[7:0]</code>. O valor final é <code>imm8</code> rotacionado à direita por <code>2 × rotate</code>. É por isso que <code>#0x3F00</code> cabe (<code>0x3F</code> ror 24) mas <code>#0x3F1</code> não — não existe rotação par de um byte que produza esse padrão. O montador resolve isso por você ou reclama.</p>
+<p><strong>Imediato (I = 1):</strong>&ngsp;<code>rotate[11:8]</code> + <code>imm8[7:0]</code>. O valor final é <code>imm8</code> rotacionado à direita por <code>2 × rotate</code>. É por isso que <code>#0x3F00</code> cabe (<code>0x3F</code> ror 24) mas <code>#0x3F1</code> não — não existe rotação par de um byte que produza esse padrão. O montador resolve isso por você ou reclama.</p>
 <app-nota n="1">
   Quando a constante não cabe, o montador tenta a instrução &quot;gêmea&quot; antes de reclamar. Conferi com o <code>arm-none-eabi-as</code> (<code>-march=armv7-a</code>): <code>mov r0, #0xffffffff</code> virou <code>mvn r0, #0</code> (<code>e3e00000</code>), <code>add r0, r1, #-1</code> virou <code>sub r0, r1, #1</code>, <code>cmp r0, #-1</code> virou <code>cmn r0, #1</code> e <code>and r0, r1, #0xffffff00</code> virou <code>bic r0, r1, #255</code>.
 </app-nota>
-<p><strong>Registrador deslocado (I = 0):</strong> <code>shift[11:4]</code> + <code>Rm[3:0]</code>. O <code>shift</code> pode ser por imediato (<code>Rm, LSL #3</code>) ou por outro registrador (<code>Rm, LSL r4</code>). Os tipos:</p>
+<p><strong>Registrador deslocado (I = 0):</strong>&ngsp;<code>shift[11:4]</code> + <code>Rm[3:0]</code>. O <code>shift</code> pode ser por imediato (<code>Rm, LSL #3</code>) ou por outro registrador (<code>Rm, LSL r4</code>). Os tipos:</p>
 <div class="scroll-x">
   <table class="tabela-lista tabela-matriz" role="table">
     <thead role="rowgroup">
@@ -203,7 +203,7 @@ e2810c3f  cond=AL kind=ADD          rd= 0 rn= 1 rm=-1 imm=0x3f00 immOp=true  S=f
 e0910002  cond=AL kind=ADD          rd= 0 rn= 1 rm= 2 imm=-      immOp=false S=true  wb=false post=false
 e5b10004  cond=AL kind=LOAD         rd= 0 rn= 1 rm=-1 imm=0x4    immOp=true  S=false wb=true  post=false
 e4910004  cond=AL kind=LOAD         rd= 0 rn= 1 rm=-1 imm=0x4    immOp=true  S=false wb=true  post=true</code></pre>
-<p>O que a saída confirma: <code>0x00810002</code> difere de <code>0xe0810002</code> só no <code>cond</code> (<code>EQ</code> em vez de <code>AL</code>); <code>0xe0910002</code> liga <code>S</code>; <code>0xe2810c3f</code> vira <code>imm=0x3f00</code>, o <code>imm8</code> <code>0x3f</code> já rotacionado; e as duas formas com writeback do <code>LDR</code> só se distinguem por <code>post</code>.</p>
+<p>O que a saída confirma: <code>0x00810002</code> difere de <code>0xe0810002</code> só no <code>cond</code> (<code>EQ</code> em vez de <code>AL</code>); <code>0xe0910002</code> liga <code>S</code>; <code>0xe2810c3f</code> vira <code>imm=0x3f00</code>, o <code>imm8</code>&ngsp;<code>0x3f</code> já rotacionado; e as duas formas com writeback do <code>LDR</code> só se distinguem por <code>post</code>.</p>
 <h2>Glossário</h2>
 <div class="scroll-x">
   <table class="tabela-lista" role="table">

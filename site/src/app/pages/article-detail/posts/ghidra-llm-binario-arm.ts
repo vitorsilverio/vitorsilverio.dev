@@ -180,10 +180,10 @@ analyzeHeadless.bat projetos-ghidra proj1 <span class="token parameter variable"
 <span class="token punctuation">&#125;</span></code></pre>
 <p>O que ler com desconfiança:</p>
 <ul>
-<li><strong>Nomes inventados.</strong> <code>param_1</code>, <code>uVar2</code>, <code>pcVar4</code> são nomes gerados. O tipo vem do uso (<code>char *</code> porque há leitura de bytes).</li>
+<li><strong>Nomes inventados.</strong>&ngsp;<code>param_1</code>, <code>uVar2</code>, <code>pcVar4</code> são nomes gerados. O tipo vem do uso (<code>char *</code> porque há leitura de bytes).</li>
 <li><strong>O tamanho 8 sumiu.</strong> O fonte tem <code>n != 8</code>. O compilador transformou em <code>pcVar4 + -7 == param_1</code>, uma comparação de ponteiros. É a mesma lógica, mas você precisa reconstituí-la.</li>
-<li><strong>Constantes mudam de forma.</strong> <code>-0x61c8864f</code> é <code>0x9e3779b1</code> visto como inteiro com sinal de 32 bits. E <code>0xc003375e</code> já vimos que não é o <code>ALVO</code>.</li>
-<li><strong>O hash saiu no pé da letra.</strong> <code>uVar2 &gt;&gt; 0x1b | uVar2 &lt;&lt; 5</code> é a rotação à esquerda de 5 bits (<code>&gt;&gt; 27</code> ou <code>&lt;&lt; 5</code>).</li>
+<li><strong>Constantes mudam de forma.</strong>&ngsp;<code>-0x61c8864f</code> é <code>0x9e3779b1</code> visto como inteiro com sinal de 32 bits. E <code>0xc003375e</code> já vimos que não é o <code>ALVO</code>.</li>
+<li><strong>O hash saiu no pé da letra.</strong>&ngsp;<code>uVar2 &gt;&gt; 0x1b | uVar2 &lt;&lt; 5</code> é a rotação à esquerda de 5 bits (<code>&gt;&gt; 27</code> ou <code>&lt;&lt; 5</code>).</li>
 </ul>
 <p>Com <code>-O0</code>, a mesma função sai bem mais próxima do fonte e com a constante original:</p>
 <pre><code class="language-c">bool <span class="token function">chave_ok</span><span class="token punctuation">(</span><span class="token keyword">int</span> param_1<span class="token punctuation">)</span>
@@ -196,7 +196,7 @@ analyzeHeadless.bat projetos-ghidra proj1 <span class="token parameter variable"
   <span class="token punctuation">&#125;</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span></code></pre>
 <h3>Três defeitos reais do decompilador neste binário</h3>
 <ol>
-<li><strong>Chamadas de sistema opacas.</strong> <code>escreve</code> virou <code>software_interrupt(0)</code> e um retorno <code>undefined8</code> com <code>CONCAT44(param_1,1)</code>. O decompilador não sabe que <code>svc 0</code> no Linux ARM lê <code>r7</code> para escolher a chamada, então <strong>o número da chamada (4 = <code>write</code>, 1 = <code>exit</code>) só aparece no assembly</strong>.</li>
+<li><strong>Chamadas de sistema opacas.</strong>&ngsp;<code>escreve</code> virou <code>software_interrupt(0)</code> e um retorno <code>undefined8</code> com <code>CONCAT44(param_1,1)</code>. O decompilador não sabe que <code>svc 0</code> no Linux ARM lê <code>r7</code> para escolher a chamada, então <strong>o número da chamada (4 = <code>write</code>, 1 = <code>exit</code>) só aparece no assembly</strong>.</li>
 <li><strong>Lixo depois de <code>sai(0)</code> em <code>c_start</code>.</strong> O Ghidra não sabe que <code>sai</code> não retorna. Ele continua decodificando e interpreta as duas strings, mais uma constante do pool de literais, como instruções, e imprime <code>halt_baddata()</code> e um monte de atribuições sem sentido. Nada disso é código real.</li>
 <li><strong>Funções órfãs sem símbolos.</strong> No binário <code>strip</code>, o Ghidra só encontrou 5 das 7 funções: <code>soma_ate</code> e <code>mistura</code> não têm nenhum chamador (o compilador embutiu <code>mistura</code> em <code>chave_ok</code>), então nada as referencia e a análise automática não as cria. Confirmei com <code>list_functions</code>.</li>
 </ol>

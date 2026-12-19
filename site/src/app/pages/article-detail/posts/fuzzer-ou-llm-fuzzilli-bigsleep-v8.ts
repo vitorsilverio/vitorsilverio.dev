@@ -35,20 +35,17 @@ import { Traducao } from '../../../shared/traducao/traducao';
 <app-linha-do-tempo titulo="De onde vem o BigSleep">
 <ol role="list">
   <li>
-    <time class="lt-data" datetime="2024-11-01">1 nov. 2024</time>
-    <strong class="lt-titulo">Project Zero e DeepMind publicam &quot;From Naptime to Big Sleep&quot;</strong>
+    <time class="lt-data" datetime="2024-11-01">1 nov. 2024</time>&ngsp;<strong class="lt-titulo">Project Zero e DeepMind publicam &quot;From Naptime to Big Sleep&quot;</strong>
     <p class="lt-desc">Um agente com o Gemini 1.5 Pro encontra um estouro negativo (<em>underflow</em>) de buffer na pilha, explorável, no SQLite. Os autores chamam o resultado de &quot;altamente experimental&quot; e dizem que um fuzzer específico do alvo provavelmente seria ao menos tão eficaz.</p>
     <a class="lt-fonte" href="https://projectzero.google/2024/10/from-naptime-to-big-sleep.html" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Project Zero e DeepMind publicam &quot;From Naptime to Big Sleep&quot; (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2025-07-15">15 jul. 2025</time>
-    <strong class="lt-titulo">Google atribui ao Big Sleep a CVE-2025-6965</strong>
+    <time class="lt-data" datetime="2025-07-15">15 jul. 2025</time>&ngsp;<strong class="lt-titulo">Google atribui ao Big Sleep a CVE-2025-6965</strong>
     <p class="lt-desc">Falha de corrupção de memória no SQLite que, segundo o Google, era conhecida só por atacantes. O Google diz acreditar ser a primeira vez que um agente de IA ajuda a barrar uma exploração em andamento.</p>
     <a class="lt-fonte" href="https://blog.google/technology/safety-security/cybersecurity-updates-summer-2025/" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Google atribui ao Big Sleep a CVE-2025-6965 (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-27">27 out. 2026</time>
-    <strong class="lt-titulo">Groß publica &quot;Fuzzers vs. AI&quot;</strong>
+    <time class="lt-data" datetime="2026-10-27">27 out. 2026</time>&ngsp;<strong class="lt-titulo">Groß publica &quot;Fuzzers vs. AI&quot;</strong>
     <p class="lt-desc">Comparação entre Fuzzilli e BigSleep no V8, com dados de abril a setembro de 2026.</p>
     <a class="lt-fonte" href="https://projectzero.google/2026/10/fuzzing-v-AI.html" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Groß publica &quot;Fuzzers vs. AI&quot; (abre em nova aba)</span></a>
   </li>

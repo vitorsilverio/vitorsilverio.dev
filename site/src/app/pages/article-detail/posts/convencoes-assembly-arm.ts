@@ -36,7 +36,7 @@ import { Nota } from '../../../shared/nota/nota';
     </tbody>
   </table>
 </div>
-<p>Uma armadilha para quem vem do <code>armasm</code>: no GAS, o <code>;</code> <strong>não</strong> inicia comentário, ele separa instruções na mesma linha. Um <code>mov r0, #1 ; comentario</code> falha com <code>Error: bad instruction &#96;comentario'</code>, porque o montador tentou ler &quot;comentario&quot; como uma segunda instrução. Um <code>#</code> no primeiro caractere da linha também comenta a linha inteira.</p>
+<p>Uma armadilha para quem vem do <code>armasm</code>: no GAS, o <code>;</code>&ngsp;<strong>não</strong> inicia comentário, ele separa instruções na mesma linha. Um <code>mov r0, #1 ; comentario</code> falha com <code>Error: bad instruction &#96;comentario'</code>, porque o montador tentou ler &quot;comentario&quot; como uma segunda instrução. Um <code>#</code> no primeiro caractere da linha também comenta a linha inteira.</p>
 <app-nota n="1">
   O caractere de comentário muda com a arquitetura. No AArch64 (que não é o assunto desta trilha) o GNU <code>as</code> usa <code>//</code>, não <code>@</code>: no <code>aarch64-none-elf-as</code> que testei, <code>mov x0, #1 @ c</code> falha com <code>unexpected characters following instruction</code>, e <code>mov x0, #1 // c</code> monta. O <code>#</code> no início da linha comenta a linha inteira nas duas.
 </app-nota>

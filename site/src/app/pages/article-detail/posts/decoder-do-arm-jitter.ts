@@ -65,7 +65,7 @@ import { Fluxo } from '../../../shared/fluxo/fluxo';
 <span class="token punctuation">)</span> <span class="token keyword">implements</span> <span class="token class-name">IrOp</span> <span class="token punctuation">&#123;</span><span class="token punctuation">&#125;</span></code></pre>
 <p><code>IrOperand</code> também é selado: <code>Register(index, valueOverride)</code>, <code>Immediate(value, carryOutKnown, carryOut)</code> (o imediato <strong>já expandido</strong>, com o carry do barrel shifter quando conhecido), ou <code>ShiftedRegister(index, shiftType, amount, ...)</code> — o barrel shifter da <a routerLink="/artigos/anatomia-instrucao-arm">anatomia</a> vira um operando de primeira classe.</p>
 <h3>O tripé por instrução</h3>
-<p>O lifter não emite só a operação semântica. Para cada instrução ele adiciona <strong>três</strong> <code>IrOp</code> na ordem:</p>
+<p>O lifter não emite só a operação semântica. Para cada instrução ele adiciona <strong>três</strong>&ngsp;<code>IrOp</code> na ordem:</p>
 <pre><code class="language-text">&lt;a operação em si&gt;          // Alu, Load, Branch, ...
 Cycle(count)                // ciclos internos
 Fetch(address, sizeBytes)   // o custo de buscar a instrução na memória</code></pre>
@@ -80,7 +80,7 @@ lift:
   Alu ADD dst=r0 src1=r1 src2=r2 setFlags=false cond=NE
   Cycle[count=1]
   Fetch[address=0, sizeBytes=4]</code></pre>
-<p>(A linha <code>Alu ...</code> é uma formatação do exemplo; <code>Cycle</code> e <code>Fetch</code> são o <code>toString</code> dos <em>records</em>.) <code>Fetch</code> e <code>Cycle</code> <strong>nunca</strong> ganham condição: os <em>records</em> nem têm esse campo. Mesmo que a instrução seja <code>addne</code> e não execute, o processador ainda gastou o fetch e o ciclo. Só a operação semântica carrega a <code>Condition</code> (<code>cond=NE</code> acima).</p>
+<p>(A linha <code>Alu ...</code> é uma formatação do exemplo; <code>Cycle</code> e <code>Fetch</code> são o <code>toString</code> dos <em>records</em>.) <code>Fetch</code> e <code>Cycle</code>&ngsp;<strong>nunca</strong> ganham condição: os <em>records</em> nem têm esse campo. Mesmo que a instrução seja <code>addne</code> e não execute, o processador ainda gastou o fetch e o ciclo. Só a operação semântica carrega a <code>Condition</code> (<code>cond=NE</code> acima).</p>
 <p>O <code>IrBlock</code> resultante é imutável, associado ao intervalo <code>[startPc, endPc)</code>, e é o que entra no cache de blocos do JIT.</p>
 <h2>Estágio 3: o otimizador</h2>
 <p>O pipeline padrão para ARM7TDMI é <code>StandardIrOptimizer.gba()</code>:</p>
@@ -115,7 +115,7 @@ depois do DeadCodeEliminationPass:
   Fetch[address=8, sizeBytes=4]</code></pre>
 <p>Só o <code>Alu</code> do primeiro <code>mov</code> sumiu. O <code>Cycle</code> e o <code>Fetch</code> dele ficam, porque a instrução existiu e custou tempo: o otimizador preserva ciclos e acessos à memória. Operações com efeito colateral (memória, CPSR, PC, exceções) nunca são candidatas — só ALU pura.</p>
 <h3>Flag merge</h3>
-<p>Um <code>subs</code> (a subtração que atualiza as flags NZCV) só precisa calcular flags se alguém as ler antes de serem sobrescritas. O <code>FlagMergePass</code> faz vivência de flags para trás, <strong>por flag</strong> (N, Z, C, V separados: uma operação aritmética escreve NZCV, um shift escreve N/Z/C mas não V, um <code>MOV</code>/<code>AND</code> escreve só N/Z), e tira o <code>setFlags</code> das operações cujas flags morrem sem uso. Na saída do bloco, todas as flags são consideradas vivas. Por isso o par <code>subs r2, r0, #1</code> / <code>movs r0, #0</code> <strong>não</strong> perde o <code>S</code> do <code>subs</code>: o <code>movs</code> só reescreve N e Z, e C e V continuam vivos. Já com um <code>cmp</code>, que reescreve as quatro, o <code>subs</code> vira <code>sub</code>:</p>
+<p>Um <code>subs</code> (a subtração que atualiza as flags NZCV) só precisa calcular flags se alguém as ler antes de serem sobrescritas. O <code>FlagMergePass</code> faz vivência de flags para trás, <strong>por flag</strong> (N, Z, C, V separados: uma operação aritmética escreve NZCV, um shift escreve N/Z/C mas não V, um <code>MOV</code>/<code>AND</code> escreve só N/Z), e tira o <code>setFlags</code> das operações cujas flags morrem sem uso. Na saída do bloco, todas as flags são consideradas vivas. Por isso o par <code>subs r2, r0, #1</code> / <code>movs r0, #0</code>&ngsp;<strong>não</strong> perde o <code>S</code> do <code>subs</code>: o <code>movs</code> só reescreve N e Z, e C e V continuam vivos. Já com um <code>cmp</code>, que reescreve as quatro, o <code>subs</code> vira <code>sub</code>:</p>
 <pre><code class="language-text">=== subs r2, r0, #1 ; cmp r1, #0 ; bx lr (flag merge)
 ...
 depois do FlagMergePass:

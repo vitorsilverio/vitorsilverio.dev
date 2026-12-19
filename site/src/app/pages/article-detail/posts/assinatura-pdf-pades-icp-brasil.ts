@@ -117,7 +117,7 @@ endobj
 /SubFilter /ETSI.RFC3161
 &gt;&gt;
 endobj</code></pre>
-<p>(Na saída original o <code>/Prop_Build</code> ocupa várias linhas; juntei só para economizar espaço.) O <code>/Contents</code> começa por <code>3082...06092A86...</code>: é DER (<code>30 82</code> abre uma <code>SEQUENCE</code>) e logo aparece o identificador de objeto de <code>signedData</code>, <code>1.2.840.113549.1.7.2</code>. O <code>/M</code> <code>D:20261101145702Z</code> (o <code>\\072</code> é o <code>:</code> escapado) é a data declarada da assinatura, em UTC. Esse <code>2A 86 48 86 F7 0D 01 07 02</code> depois do <code>06 09</code> é o identificador completo de <code>signedData</code>.</p>
+<p>(Na saída original o <code>/Prop_Build</code> ocupa várias linhas; juntei só para economizar espaço.) O <code>/Contents</code> começa por <code>3082...06092A86...</code>: é DER (<code>30 82</code> abre uma <code>SEQUENCE</code>) e logo aparece o identificador de objeto de <code>signedData</code>, <code>1.2.840.113549.1.7.2</code>. O <code>/M</code>&ngsp;<code>D:20261101145702Z</code> (o <code>\\072</code> é o <code>:</code> escapado) é a data declarada da assinatura, em UTC. Esse <code>2A 86 48 86 F7 0D 01 07 02</code> depois do <code>06 09</code> é o identificador completo de <code>signedData</code>.</p>
 <p>O <code>/DSS</code> e o <code>/VRI</code>, no mesmo arquivo:</p>
 <pre><code class="language-text">18 0 obj
 &lt;&lt;
@@ -181,7 +181,7 @@ unsigned attrs: []</code></pre>
 <p>Três armadilhas que me custaram tempo e que valem para quem monta o seu próprio ambiente:</p>
 <ul>
 <li>no OpenSSL 3.5.7, <code>openssl ts -reply</code> falha com <code>cannot find config variable ... signer_digest</code> se o arquivo de configuração da TSA não declarar <code>signer_digest</code>;</li>
-<li>o certificado da TSA precisa do <code>extendedKeyUsage</code> <code>timeStamping</code> <strong>crítico</strong>: sem ele, a RFC 3161 não considera o certificado apto a emitir carimbos;</li>
+<li>o certificado da TSA precisa do <code>extendedKeyUsage</code>&ngsp;<code>timeStamping</code>&ngsp;<strong>crítico</strong>: sem ele, a RFC 3161 não considera o certificado apto a emitir carimbos;</li>
 <li>sem <code>crlDistributionPoints</code> no certificado, o <code>--with-validation-info</code> do pyHanko não tem de onde buscar a CRL, e o <code>/DSS</code> sai sem <code>/CRLs</code>, só com <code>Certs</code> e <code>VRI</code>.</li>
 </ul>
 <h3>Uma TSA de dez linhas</h3>
@@ -282,7 +282,7 @@ HTTPServer<span class="token punctuation">(</span><span class="token punctuation
   </table>
 </div>
 <p>Dois detalhes. O <code>/Contents</code> do B-T é maior (7260 contra 2674 bytes reservados) porque o carimbo mora dentro dele, como atributo não assinado, e o espaço extra tem de ser reservado antes. E o <code>/DSS</code> do B-LT tem <strong>3 certificados</strong> (a CA, o signatário e a TSA) e <strong>1 CRL</strong>: um para validar o signatário, a cadeia <strong>e</strong> a TSA, como a norma exige.</p>
-<p>Há ainda um comportamento do pyHanko que contraria o texto da ETSI: o <code>/DSS</code> dele <strong>tem</strong> <code>/VRI</code>, mesmo com a norma dizendo que o VRI &quot;não deve ser usado&quot; (EN 319 142-1 V1.2.1). Voltarei a isso na parte da ICP-Brasil, onde o sentido é o contrário: o DOC-ICP-15.03 manda usar o VRI.</p>
+<p>Há ainda um comportamento do pyHanko que contraria o texto da ETSI: o <code>/DSS</code> dele <strong>tem</strong>&ngsp;<code>/VRI</code>, mesmo com a norma dizendo que o VRI &quot;não deve ser usado&quot; (EN 319 142-1 V1.2.1). Voltarei a isso na parte da ICP-Brasil, onde o sentido é o contrário: o DOC-ICP-15.03 manda usar o VRI.</p>
 <h3>Validando: o mesmo arquivo, três respostas</h3>
 <p>O que muda de nível para nível só aparece <strong>na validação</strong>. O pyHanko tem dois comandos:</p>
 <ul>
@@ -352,44 +352,37 @@ Sig1:77d65b5d...:INTACT:TRUSTED,TIMESTAMP_TOKEN&lt;INTACT:TRUSTED>,EXTENDED_WITH
 <app-linha-do-tempo titulo="Normas que formam o quadro">
 <ol role="list">
   <li>
-    <time class="lt-data" datetime="2016-04">abr. 2016</time>
-    <strong class="lt-titulo">EN 319 142-1 V1.1.1</strong>
+    <time class="lt-data" datetime="2016-04">abr. 2016</time>&ngsp;<strong class="lt-titulo">EN 319 142-1 V1.1.1</strong>
     <p class="lt-desc">Primeira versão da norma europeia (antes, TS 119 142-1 V1.0.1, de 2015, já retirada).</p>
     <a class="lt-fonte" href="https://www.etsi.org/deliver/etsi_en/319100_319199/31914201/01.01.01_60/en_31914201v010101p.pdf" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de EN 319 142-1 V1.1.1 (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2020-09-23">23 set. 2020</time>
-    <strong class="lt-titulo">Lei 14.063</strong>
+    <time class="lt-data" datetime="2020-09-23">23 set. 2020</time>&ngsp;<strong class="lt-titulo">Lei 14.063</strong>
     <p class="lt-desc">Define assinatura simples, avançada e qualificada.</p>
     <a class="lt-fonte" href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14063.htm" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Lei 14.063 (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2024-01">jan. 2024</time>
-    <strong class="lt-titulo">EN 319 142-1 V1.2.1</strong>
+    <time class="lt-data" datetime="2024-01">jan. 2024</time>&ngsp;<strong class="lt-titulo">EN 319 142-1 V1.2.1</strong>
     <p class="lt-desc">Versão vigente do PAdES da ETSI.</p>
     <a class="lt-fonte" href="https://www.etsi.org/deliver/etsi_en/319100_319199/31914201/01.02.01_60/en_31914201v010201p.pdf" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de EN 319 142-1 V1.2.1 (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2025-06-12">12 jun. 2025</time>
-    <strong class="lt-titulo">IN ITI 33/2025</strong>
+    <time class="lt-data" datetime="2025-06-12">12 jun. 2025</time>&ngsp;<strong class="lt-titulo">IN ITI 33/2025</strong>
     <p class="lt-desc">DOC-ICP-15.03 v9.0; PAdES 1.2 (RB, RT) e 1.3 (RC, RA); inclui Ed25519, Ed448 e ECDSA. Publicada no DOU em 24/06/2025.</p>
     <a class="lt-fonte" href="https://repositorio.iti.gov.br/instrucoes-normativas/IN2025_33_DOC_ICP_15.03.htm" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de IN ITI 33/2025 (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2025-07-17">17 jul. 2025</time>
-    <strong class="lt-titulo">IN ITI 34/2025</strong>
+    <time class="lt-data" datetime="2025-07-17">17 jul. 2025</time>&ngsp;<strong class="lt-titulo">IN ITI 34/2025</strong>
     <p class="lt-desc">DOC-ICP-15.03 v9.1; novas versões das quatro políticas PAdES, em vigor desde 23/07/2025.</p>
     <a class="lt-fonte" href="https://repositorio.iti.gov.br/instrucoes-normativas/IN2025_34_DOC_ICP_15.03.htm" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de IN ITI 34/2025 (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-08">ago. 2026</time>
-    <strong class="lt-titulo">Draft EN 319 142-1 V1.3.0</strong>
+    <time class="lt-data" datetime="2026-08">ago. 2026</time>&ngsp;<strong class="lt-titulo">Draft EN 319 142-1 V1.3.0</strong>
     <p class="lt-desc">Em aprovação (votação até 09/11/2026): PDF 2.0 e requisitos criptográficos reforçados.</p>
     <a class="lt-fonte" href="https://www.etsi.org/deliver/etsi_en/319100_319199/31914201/01.03.00_20/en_31914201v010300a.pdf" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Draft EN 319 142-1 V1.3.0 (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-03">3 out. 2026</time>
-    <strong class="lt-titulo">LPA em vigor</strong>
+    <time class="lt-data" datetime="2026-10-03">3 out. 2026</time>&ngsp;<strong class="lt-titulo">LPA em vigor</strong>
     <p class="lt-desc">Ciclo atual da Lista de Políticas de Assinatura, até 01/01/2027.</p>
     <a class="lt-fonte" href="https://www.gov.br/iti/pt-br/assuntos/repositorio/lista-de-politicas-de-assinatura" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de LPA em vigor (abre em nova aba)</span></a>
   </li>

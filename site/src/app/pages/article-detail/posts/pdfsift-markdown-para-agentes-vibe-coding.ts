@@ -147,7 +147,7 @@ Este documento é composto em duas colunas estreitas para forçar a hifenizaçã
 </ul>
 <h2>Recursos para agentes</h2>
 <ul>
-<li><strong><code>find</code>: onde está o fato.</strong> <code>pdfsift find arquivo.pdf termo...</code> responde &quot;onde está X&quot; sem ler o documento: cada resultado traz a página, o caminho da seção e a menor unidade útil (a frase, o item de lista ou, numa tabela, a legenda, o cabeçalho e a linha achada). Ignora maiúsculas e acentos, e vários termos valem como &quot;ou&quot;. Em tabela larga, mostra só a coluna do rótulo e a coluna citada. A mesma pergunta do Gini:</li>
+<li><strong><code>find</code>: onde está o fato.</strong>&ngsp;<code>pdfsift find arquivo.pdf termo...</code> responde &quot;onde está X&quot; sem ler o documento: cada resultado traz a página, o caminho da seção e a menor unidade útil (a frase, o item de lista ou, numa tabela, a legenda, o cabeçalho e a linha achada). Ignora maiúsculas e acentos, e vários termos valem como &quot;ou&quot;. Em tabela larga, mostra só a coluna do rótulo e a coluna citada. A mesma pergunta do Gini:</li>
 </ul>
 <pre><code class="language-console"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">pdfsift <span class="token function">find</span> p60-279.pdf Gini <span class="token number">1996</span> <span class="token parameter variable">--pages</span> <span class="token number">40</span></span></span>
 <span class="token output">p.40 (printed 34) · Table A-4b. Selected Measures of Household Income Dispersion: 1967 to 2022—Con.
@@ -169,7 +169,7 @@ Este documento é composto em duas colunas estreitas para forçar a hifenizaçã
 | *Paubrasilia echinata* | Pau-brasil | 6 | 0,26% | N |</code></pre>
 <p>  Aqui <code>Dracaena spp.</code> virou &quot;cabeçalho&quot; da página 7, porque o PDF não repete o cabeçalho; é uma limitação conhecida desse formato.</p>
 <ul>
-<li><strong><code>info</code>, <code>toc</code> e <code>--pages</code>.</strong> <code>info</code> diz o tamanho em tokens antes de ler (o relatório do Census tem <code>~84.1k tokens</code>) e sugere o próximo comando; <code>toc</code> lista as seções com as páginas; <code>--pages</code> converte só o que interessa.</li>
+<li><strong><code>info</code>, <code>toc</code> e <code>--pages</code>.</strong>&ngsp;<code>info</code> diz o tamanho em tokens antes de ler (o relatório do Census tem <code>~84.1k tokens</code>) e sugere o próximo comando; <code>toc</code> lista as seções com as páginas; <code>--pages</code> converte só o que interessa.</li>
 <li><strong>Instruções prontas.</strong> O trecho para o <code>AGENTS.md</code> e a Agent Skill da pasta <code>integrations/</code> ensinam o caminho barato: <code>find</code> primeiro, responder e parar se o resultado já traz a resposta, abrir só a página do resultado quando não traz.</li>
 </ul>
 <h2>Como usar</h2>
@@ -308,7 +308,7 @@ next: pdfsift colunas.pdf</span></code></pre>
 <li>Rodrigues, V. S. — <em>Agent integrations</em> (Agent Skill, trecho para <code>AGENTS.md</code>, MCP). <a href="https://github.com/vitorsilverio/pdfsift/tree/main/integrations" target="_blank" rel="noopener">github.com/vitorsilverio/pdfsift/tree/main/integrations</a></li>
 <li>Pacote do pdfsift no PyPI. <a href="https://pypi.org/project/pdfsift/" target="_blank" rel="noopener">pypi.org/project/pdfsift</a></li>
 <li>Projeto PDFium — <span lang="en">PDFium</span>. <a href="https://pdfium.googlesource.com/pdfium/" target="_blank" rel="noopener">pdfium.googlesource.com/pdfium</a></li>
-<li>Model Context Protocol — <span lang="en">What is the Model Context Protocol (MCP)?</span> <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">modelcontextprotocol.io</a></li>
+<li>Model Context Protocol — <span lang="en">What is the Model Context Protocol (MCP)?</span>&ngsp;<a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">modelcontextprotocol.io</a></li>
 <li>Anthropic — <span lang="en">Claude Code</span>. <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">claude.com/product/claude-code</a></li>
 <li>OpenCode — documentação dos modelos, incluindo os modelos gratuitos usados no experimento. <a href="https://opencode.ai/docs/zen/" target="_blank" rel="noopener">opencode.ai/docs/zen</a></li>
 <li>Glyph &amp; Cog, LLC — <code>pdftotext</code> (Xpdf) 4.00, usado como linha de base.</li>

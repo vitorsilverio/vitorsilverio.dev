@@ -90,7 +90,7 @@ import { Nota } from '../../../shared/nota/nota';
 <p>Ao entrar num modo de exceção, o hardware copia o CPSR de origem para o <strong>SPSR</strong> (<em lang="en">Saved PSR</em>) daquele modo, ajusta o CPSR (novo modo, mascara IRQ, etc.) e grava o endereço de retorno em R14. Para voltar, o handler restaura o CPSR a partir do SPSR e o PC a partir de R14 — tipicamente com <code>SUBS pc, lr, #offset</code> ou <code>RFE</code>. Os modos User e System <strong>não têm SPSR</strong> (não são alvos de exceção).</p>
 <h2>Como o arm-jitter modela isso</h2>
 <p>O núcleo (<code>dev.vitorsilverio.armjitter.core</code>) tem uma classe para cada peça:</p>
-<p>Os trechos de Java abaixo foram conferidos contra o <code>arm-jitter</code> <strong>1.4.0</strong>. Os modos <code>HYP</code> e <code>MONITOR</code> do enum não existem na 1.3.0 (que tem só os sete modos clássicos).</p>
+<p>Os trechos de Java abaixo foram conferidos contra o <code>arm-jitter</code>&ngsp;<strong>1.4.0</strong>. Os modos <code>HYP</code> e <code>MONITOR</code> do enum não existem na 1.3.0 (que tem só os sete modos clássicos).</p>
 <h3><code>CpuMode</code> — o enum dos modos</h3>
 <p>Os cinco bits de modo, com o encoding real embutido:</p>
 <pre><code class="language-java"><span class="token keyword">public</span> <span class="token keyword">enum</span> <span class="token class-name">CpuMode</span> <span class="token punctuation">&#123;</span>
@@ -232,7 +232,7 @@ $4 = 10000000000000000000000011011111</code></pre>
 <p>Dois detalhes que esse trace revela sobre o <strong>emulador</strong>, não só sobre o ARM:</p>
 <ul>
 <li><strong>O CPSR inicial é <code>0xdf</code>.</strong> O byte baixo <code>11011111</code> é <code>I=1</code>, <code>F=1</code>, <code>M[4:0]=11111</code>: o <code>arm-box</code> monta o guest em <strong>modo System</strong> com IRQ e FIQ mascarados. Faz sentido para um runner user-mode — não há controlador de interrupção nem tabela de vetores. É o <code>ArmCore</code> sendo posto nesse estado antes do primeiro <code>step()</code>.</li>
-<li><strong>As flags são exatamente as esperadas.</strong> <code>movs r1, #0</code> liga só <strong>Z</strong> (<code>0x40000000</code>). <code>subs r3, r1, #1</code> faz <code>0 - 1 = 0xFFFFFFFF</code>: liga <strong>N</strong> (<code>0x80000000</code>), apaga Z, e — detalhe do ARM — na subtração <code>C</code> é o <em lang="en">NOT borrow</em>, então <code>0 - 1</code> deixa <strong>C = 0</strong>. É essa álgebra que o <code>evalCond</code> do <code>arm-jitter</code> consulta quando um <code>BGE</code>/<code>BLT</code> aparece logo depois.</li>
+<li><strong>As flags são exatamente as esperadas.</strong>&ngsp;<code>movs r1, #0</code> liga só <strong>Z</strong> (<code>0x40000000</code>). <code>subs r3, r1, #1</code> faz <code>0 - 1 = 0xFFFFFFFF</code>: liga <strong>N</strong> (<code>0x80000000</code>), apaga Z, e — detalhe do ARM — na subtração <code>C</code> é o <em lang="en">NOT borrow</em>, então <code>0 - 1</code> deixa <strong>C = 0</strong>. É essa álgebra que o <code>evalCond</code> do <code>arm-jitter</code> consulta quando um <code>BGE</code>/<code>BLT</code> aparece logo depois.</li>
 </ul>
 <h2>Glossário</h2>
 <div class="scroll-x">

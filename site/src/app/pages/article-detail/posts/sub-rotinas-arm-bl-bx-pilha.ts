@@ -92,8 +92,7 @@ import { Nota } from '../../../shared/nota/nota';
     />
     <ul>
       <li>
-        O <code>BL</code> faz duas coisas: desvia para <code>add2</code>
-        <em>e</em> guarda o endereço de retorno em <code>LR</code> (r14) — o
+        O <code>BL</code> faz duas coisas: desvia para <code>add2</code>&ngsp;<em>e</em> guarda o endereço de retorno em <code>LR</code> (r14) — o
         endereço da instrução seguinte ao <code>bl</code> (aqui <code>0x8020 + 4 = 0x8024</code>),
         para onde o <code>bx lr</code> vai voltar.
       </li>
@@ -173,7 +172,7 @@ import { Nota } from '../../../shared/nota/nota';
       </li>
       <li>
         <code>Rn = sp</code> (r13) e o <code>!</code> (writeback) atualiza o
-        <code>sp</code> sozinho: o <code>push</code> <strong>decrementa</strong>
+        <code>sp</code> sozinho: o <code>push</code>&ngsp;<strong>decrementa</strong>
         a pilha e o <code>pop</code> a incrementa (a pilha do ARM cresce para
         baixo).
       </li>

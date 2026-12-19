@@ -41,44 +41,37 @@ import { Traducao } from '../../../shared/traducao/traducao';
 <app-linha-do-tempo titulo="ArtCraft e os clones: 30/9 a 15/10 de 2026">
 <ol role="list">
   <li>
-    <time class="lt-data" datetime="2026-09-30">30 set. 2026</time>
-    <strong class="lt-titulo">Primeiros repositórios</strong>
+    <time class="lt-data" datetime="2026-09-30">30 set. 2026</time>&ngsp;<strong class="lt-titulo">Primeiros repositórios</strong>
     <p class="lt-desc">PhotoCraft, VectorCraft, FilmCraft, LightCraft e PdfCraft aparecem no GitHub. Os de Office, áudio e CAD vêm cerca de uma semana depois, segundo a mesma fonte.</p>
     <a class="lt-fonte" href="https://flowtivity.ai/blog/adobe-rust-cleanroom-clones/" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Primeiros repositórios (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-01">1 out. 2026</time>
-    <strong class="lt-titulo">EffectCraft e DesignCraft</strong>
+    <time class="lt-data" datetime="2026-10-01">1 out. 2026</time>&ngsp;<strong class="lt-titulo">EffectCraft e DesignCraft</strong>
     <p class="lt-desc">Mais dois repositórios, segundo o Flowtivity.</p>
     <a class="lt-fonte" href="https://flowtivity.ai/blog/adobe-rust-cleanroom-clones/" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de EffectCraft e DesignCraft (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-03">3 out. 2026</time>
-    <strong class="lt-titulo">Anúncio no Reddit</strong>
+    <time class="lt-data" datetime="2026-10-03">3 out. 2026</time>&ngsp;<strong class="lt-titulo">Anúncio no Reddit</strong>
     <p class="lt-desc">Brandon Thomas (u/ai_art_is_art) apresenta o trabalho como desenvolvimento de sala limpa e diz que foi &quot;<app-traducao><span lang="en">built with Claude Opus 5.5</span><span data-traducao>feito com o Claude Opus 5.5</span></app-traducao>&quot;, segundo o Kingy.ai.</p>
     <a class="lt-fonte" href="https://kingy.ai/blog/ai-reverse-engineering-artcraft-adobe/" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Anúncio no Reddit (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-08">8 out. 2026</time>
-    <strong class="lt-titulo">Futurism cobre o caso</strong>
+    <time class="lt-data" datetime="2026-10-08">8 out. 2026</time>&ngsp;<strong class="lt-titulo">Futurism cobre o caso</strong>
     <p class="lt-desc">Reportagem com a frase do cofundador Michael Caffrey sobre &quot;<app-traducao><span lang="en">reverse engineer</span><span data-traducao>fazer engenharia reversa</span></app-traducao>&quot; e o &quot;Claude 5.5&quot;. Sem resposta da Adobe no texto.</p>
     <a class="lt-fonte" href="https://futurism.com/future-society/adobe-creative-suite-software-open-source-artcraft" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Futurism cobre o caso (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-09">9 out. 2026</time>
-    <strong class="lt-titulo">Technollama (Andres Guadamuz)</strong>
+    <time class="lt-data" datetime="2026-10-09">9 out. 2026</time>&ngsp;<strong class="lt-titulo">Technollama (Andres Guadamuz)</strong>
     <p class="lt-desc">Análise jurídica publicada em 9/10 e atualizada em 12/10: sala limpa é &quot;<app-traducao><span lang="en">mostly about evidence</span><span data-traducao>sobretudo uma questão de provas</span></app-traducao>&quot;.</p>
     <a class="lt-fonte" href="https://www.technollama.co.uk/recreating-adobe-ai-and-the-limits-of-software-copyright" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Technollama (Andres Guadamuz) (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-14">14 out. 2026</time>
-    <strong class="lt-titulo">Plagiarism Today e Al Jazeera</strong>
+    <time class="lt-data" datetime="2026-10-14">14 out. 2026</time>&ngsp;<strong class="lt-titulo">Plagiarism Today e Al Jazeera</strong>
     <p class="lt-desc">O primeiro dá uma leitura de direito autoral (&quot;<app-traducao><span lang="en">decent footing</span><span data-traducao>terreno razoavelmente firme</span></app-traducao>&quot;); o segundo registra a fala de Thomas no Hacker News e a motivação declarada.</p>
     <a class="lt-fonte" href="https://www.plagiarismtoday.com/2026/10/14/copyright-and-the-vibe-coded-adobe-clones/" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Plagiarism Today e Al Jazeera (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-15">15 out. 2026</time>
-    <strong class="lt-titulo">OMG! Ubuntu testa o PhotoCraft</strong>
+    <time class="lt-data" datetime="2026-10-15">15 out. 2026</time>&ngsp;<strong class="lt-titulo">OMG! Ubuntu testa o PhotoCraft</strong>
     <p class="lt-desc">Matéria (atualizada nesta data) fala em &quot;similaridade superficial&quot; e uso de memória elevado.</p>
     <a class="lt-fonte" href="https://www.omgubuntu.co.uk/2026/10/artcraft-free-photoshop-ai-clone" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de OMG! Ubuntu testa o PhotoCraft (abre em nova aba)</span></a>
   </li>
@@ -102,56 +95,47 @@ import { Traducao } from '../../../shared/traducao/traducao';
 <app-linha-do-tempo titulo="Do Samba ao LLM">
 <ol role="list">
   <li>
-    <time class="lt-data" datetime="1989-02">fev. 1989</time>
-    <strong class="lt-titulo">NEC v. Intel</strong>
+    <time class="lt-data" datetime="1989-02">fev. 1989</time>&ngsp;<strong class="lt-titulo">NEC v. Intel</strong>
     <p class="lt-desc">Julgamento final na Califórnia: o microcódigo da NEC não infringiu o da Intel. As semelhanças com o código da sala limpa podiam refletir o que o hardware exigia, e a engenharia reversa do microcódigo, por si só, não foi infração. É o relato do The Chip Letter sobre a decisão.</p>
     <a class="lt-fonte" href="https://thechipletter.substack.com/p/intel-vs-nec-the-case-of-the-v20s" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de NEC v. Intel (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="1992-01">jan. 1992</time>
-    <strong class="lt-titulo">Primeira versão do Samba</strong>
+    <time class="lt-data" datetime="1992-01">jan. 1992</time>&ngsp;<strong class="lt-titulo">Primeira versão do Samba</strong>
     <p class="lt-desc">Andrew Tridgell escreve uma versão inicial &quot;<app-traducao><span lang="en">in the first few days of 1992</span><span data-traducao>nos primeiros dias de 1992</span></app-traducao>&quot;; segundo ele, as primeiras versões se baseavam &quot;<app-traducao><span lang="en">purely on sniffer dumps</span><span data-traducao>puramente em capturas de um sniffer de rede</span></app-traducao>&quot; (capturas de tráfego de rede).</p>
     <a class="lt-fonte" href="https://www.samba.org/samba/docs/10years.html" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Primeira versão do Samba (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="1992-10-20">20 out. 1992</time>
-    <strong class="lt-titulo">Sega v. Accolade</strong>
+    <time class="lt-data" datetime="1992-10-20">20 out. 1992</time>&ngsp;<strong class="lt-titulo">Sega v. Accolade</strong>
     <p class="lt-desc">O 9º Circuito dos EUA decide que desmontar um programa pode ser uso justo quando é o único meio de acessar seus elementos funcionais e há motivo legítimo (977 F.2d 1510).</p>
     <a class="lt-fonte" href="https://law.resource.org/pub/us/case/reporter/F2/977/977.F2d.1510.92-15655.html" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Sega v. Accolade (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="1993-12">dez. 1993</time>
-    <strong class="lt-titulo">nbserver 1.5 do Samba</strong>
+    <time class="lt-data" datetime="1993-12">dez. 1993</time>&ngsp;<strong class="lt-titulo">nbserver 1.5 do Samba</strong>
     <p class="lt-desc">Segundo Tridgell, a primeira versão &quot;<app-traducao><span lang="en">influenced by a SMB specification</span><span data-traducao>influenciada por uma especificação do SMB</span></app-traducao>&quot;.</p>
     <a class="lt-fonte" href="https://www.samba.org/samba/docs/10years.html" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de nbserver 1.5 do Samba (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2021-04-05">5 abr. 2021</time>
-    <strong class="lt-titulo">Google v. Oracle</strong>
+    <time class="lt-data" datetime="2021-04-05">5 abr. 2021</time>&ngsp;<strong class="lt-titulo">Google v. Oracle</strong>
     <p class="lt-desc">A Suprema Corte dos EUA decide que a cópia da API do Java pelo Google foi uso justo, assumindo, &quot;<app-traducao><span lang="en">for argument&#39;s sake</span><span data-traducao>só para efeito de argumentação</span></app-traducao>&quot;, que o material era protegível.</p>
     <a class="lt-fonte" href="https://www.law.cornell.edu/supremecourt/text/18-956" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Google v. Oracle (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-02-05">5 fev. 2026</time>
-    <strong class="lt-titulo">Compilador de C em Rust, da Anthropic</strong>
+    <time class="lt-data" datetime="2026-02-05">5 fev. 2026</time>&ngsp;<strong class="lt-titulo">Compilador de C em Rust, da Anthropic</strong>
     <p class="lt-desc">16 agentes Claude, quase 2.000 sessões em duas semanas, custo &quot;<app-traducao><span lang="en">just under $20,000</span><span data-traducao>pouco menos de US$ 20.000</span></app-traducao>&quot;; compila o Linux 6.9 em x86, ARM e RISC-V. A Anthropic chama de &quot;<app-traducao><span lang="en">clean-room implementation</span><span data-traducao>implementação em sala limpa</span></app-traducao>&quot; e diz que o Claude não teve internet. Limites: usa o GCC para a fase de 16 bits do x86 e para montar e ligar; código ineficiente.</p>
     <a class="lt-fonte" href="https://www.anthropic.com/engineering/building-c-compiler" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Compilador de C em Rust, da Anthropic (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-02-24">24 fev. 2026</time>
-    <strong class="lt-titulo">vinext, da Cloudflare</strong>
+    <time class="lt-data" datetime="2026-02-24">24 fev. 2026</time>&ngsp;<strong class="lt-titulo">vinext, da Cloudflare</strong>
     <p class="lt-desc">Reimplementação da API do Next.js sobre o Vite: &quot;<app-traducao><span lang="en">Almost every line of code in vinext was written by AI</span><span data-traducao>Quase toda linha de código do vinext foi escrita por IA</span></app-traducao>&quot;, cerca de US$ 1.100 em tokens, mais de 800 sessões, 94% da API do Next.js 16. A empresa diz que é experimental e sem teste em tráfego real.</p>
     <a class="lt-fonte" href="https://blog.cloudflare.com/vinext/" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de vinext, da Cloudflare (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-03-04">4 mar. 2026</time>
-    <strong class="lt-titulo">chardet: contestação da troca de licença</strong>
+    <time class="lt-data" datetime="2026-03-04">4 mar. 2026</time>&ngsp;<strong class="lt-titulo">chardet: contestação da troca de licença</strong>
     <p class="lt-desc">Mark Pilgrim, autor original, abre a issue &quot;<app-traducao><span lang="en">No right to relicense this project</span><span data-traducao>Sem direito de relicenciar este projeto</span></app-traducao>&quot; contra a versão 7.0.0 (de LGPL para MIT, reescrita com Claude). O mantenedor admite &quot;<app-traducao><span lang="en">extensive exposure to the original codebase</span><span data-traducao>ampla exposição ao código original</span></app-traducao>&quot;.</p>
     <a class="lt-fonte" href="https://github.com/chardet/chardet/issues/327" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de chardet: contestação da troca de licença (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-03-05">5 mar. 2026</time>
-    <strong class="lt-titulo">LWN analisa o caso chardet</strong>
+    <time class="lt-data" datetime="2026-03-05">5 mar. 2026</time>&ngsp;<strong class="lt-titulo">LWN analisa o caso chardet</strong>
     <p class="lt-desc">Jonathan Corbet nota que o corpus de treino do Claude &quot;<app-traducao><span lang="en">surely included all previous versions of chardet</span><span data-traducao>certamente incluiu todas as versões anteriores do chardet</span></app-traducao>&quot;, o que &quot;<app-traducao><span lang="en">muddies the picture</span><span data-traducao>turva o quadro</span></app-traducao>&quot;.</p>
     <a class="lt-fonte" href="https://lwn.net/Articles/1061466/" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de LWN analisa o caso chardet (abre em nova aba)</span></a>
   </li>

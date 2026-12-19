@@ -108,12 +108,12 @@ import { Traducao } from '../../../shared/traducao/traducao';
 <h3>Primeiro: a suíte do próprio projeto</h3>
 <pre><code class="language-console"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash"><span class="token function">docker</span> run <span class="token parameter variable">--rm</span> qwenputer-lab:3 python <span class="token parameter variable">-m</span> pytest tests/test_rv_ref.py <span class="token parameter variable">-q</span></span></span>
 <span class="token output">130 passed, 4 skipped in 21.06s</span></code></pre>
-<p>Isso mostra que o <code>test_rv_ref.py</code> do repositório roda em CPU, sem torch e sem GPU (o modelo de referência só depende de numpy). Mas note o que esse teste compara: o resultado da referência contra um <code>qemu.json</code> <strong>gravado pelo autor</strong>. Não é o <code>qemu</code> rodando agora.</p>
+<p>Isso mostra que o <code>test_rv_ref.py</code> do repositório roda em CPU, sem torch e sem GPU (o modelo de referência só depende de numpy). Mas note o que esse teste compara: o resultado da referência contra um <code>qemu.json</code>&ngsp;<strong>gravado pelo autor</strong>. Não é o <code>qemu</code> rodando agora.</p>
 <h3>Segundo: o qemu ao vivo</h3>
 <p>Escrevi <a href="/exemplos/qwenputer-cpu-risc-v-nos-pesos/ref_vs_qemu.py"><code>ref_vs_qemu.py</code></a>, que roda cada <code>*.qemu.elf</code> no <code>qemu-riscv32</code> (um processo de verdade) e na referência em Python, e compara código de saída e <code>stdout</code>. Dois tropeços me custaram tempo e podem custar o seu:</p>
 <ul>
 <li>O <code>qemu-riscv32</code> precisa do argumento <code>-cpu rv32,zba=true</code> para aceitar a extensão Zba (é o que o <code>build_tests.sh</code> do projeto usa).</li>
-<li>O <code>qemu-user</code> <strong>recusa ELFs sem o bit de execução</strong>. O repositório guarda os ELFs com modo 0644. Na primeira execução, os 61 programas deram &quot;DIFF&quot; com <code>exit=1</code>: o qemu 7.2 sai em silêncio, e o 10.0 imprime <code>Exec format error</code>. O script copia cada ELF para um diretório temporário com <code>chmod 755</code>. (Isso é observação minha com os dois <code>qemu</code>.)</li>
+<li>O <code>qemu-user</code>&ngsp;<strong>recusa ELFs sem o bit de execução</strong>. O repositório guarda os ELFs com modo 0644. Na primeira execução, os 61 programas deram &quot;DIFF&quot; com <code>exit=1</code>: o qemu 7.2 sai em silêncio, e o 10.0 imprime <code>Exec format error</code>. O script copia cada ELF para um diretório temporário com <code>chmod 755</code>. (Isso é observação minha com os dois <code>qemu</code>.)</li>
 </ul>
 <p>A execução:</p>
 <pre><code class="language-console"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash"><span class="token function">docker</span> run <span class="token parameter variable">--rm</span> <span class="token parameter variable">-v</span> <span class="token string">"<span class="token environment constant">$PWD</span>:/ex:ro"</span> qwenputer-lab:3 <span class="token function">sh</span> <span class="token parameter variable">-c</span> <span class="token string">'PYTHONPATH=. python /ex/ref_vs_qemu.py'</span></span></span>
@@ -150,7 +150,7 @@ rv32ui-srai      DIFF exit=  0 instr=      13
     <span class="token function">sh</span> /ex/build_riscv_tests.sh /qwenputer/experimental/riscv /out</span></span>
 <span class="token output">riscv-tests: 3df703c 2026-10-19
 qemu-riscv32 10.0.13: 51 passaram, 0 falharam</span></code></pre>
-<p>O <a href="/exemplos/qwenputer-cpu-risc-v-nos-pesos/build_riscv_tests.sh">script</a> clona o <code>riscv-tests</code> no commit <code>3df703c</code> (19/10/2026), compila rv32ui, rv32um e rv32uzba (menos <code>fence_i</code> e <code>ma_data</code>, que o projeto também deixa de fora) usando o ambiente <code>riscv_test.h</code> e o linker script <code>qemu.ld</code> <strong>do projeto</strong>, e roda cada um no <code>qemu</code> 10.0. Passaram 51 de 51. Em seguida, comparei o <code>.text</code> de cada ELF recompilado com o do repositório (com <code>objcopy -O binary -j .text</code>): <strong>idênticos nos 51</strong>. E a referência em Python, rodando meus ELFs sob <code>qemu</code> 7.2:</p>
+<p>O <a href="/exemplos/qwenputer-cpu-risc-v-nos-pesos/build_riscv_tests.sh">script</a> clona o <code>riscv-tests</code> no commit <code>3df703c</code> (19/10/2026), compila rv32ui, rv32um e rv32uzba (menos <code>fence_i</code> e <code>ma_data</code>, que o projeto também deixa de fora) usando o ambiente <code>riscv_test.h</code> e o linker script <code>qemu.ld</code>&ngsp;<strong>do projeto</strong>, e roda cada um no <code>qemu</code> 10.0. Passaram 51 de 51. Em seguida, comparei o <code>.text</code> de cada ELF recompilado com o do repositório (com <code>objcopy -O binary -j .text</code>): <strong>idênticos nos 51</strong>. E a referência em Python, rodando meus ELFs sob <code>qemu</code> 7.2:</p>
 <pre><code class="language-console"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash"><span class="token function">docker</span> run <span class="token parameter variable">--rm</span> <span class="token parameter variable">-e</span> <span class="token assign-left variable">ELFS</span><span class="token operator">=</span>/built <span class="token parameter variable">-v</span> <span class="token string">"<span class="token environment constant">$PWD</span>:/ex:ro"</span> <span class="token parameter variable">-v</span> <span class="token string">"<span class="token environment constant">$PWD</span>/built:/built:ro"</span> qwenputer-lab:3 <span class="token punctuation">\\</span>
     <span class="token function">sh</span> <span class="token parameter variable">-c</span> <span class="token string">'PYTHONPATH=. python /ex/ref_vs_qemu.py | tail -1'</span></span></span>
 <span class="token output">51 iguais, 0 diferentes, 14986 instrucoes na referencia</span></code></pre>
@@ -180,7 +180,7 @@ tokens=35 instrucoes=34 tokens/instrucao=1.03 saida=b'' exit=30</span></code></p
 <ul>
 <li>O PC (primeira coluna) bate com a fórmula: com âncora 2 e <code>n = 0</code>, <code>0x40000 + 4 × 2 = 0x40008</code>, que é o início do laço.</li>
 <li>Cada instrução que escreve um registrador emite um registro de valor: <code>F0(10)</code> é o valor 10 (carregado em <code>t0</code>), <code>F0(3)</code> é o resultado do <code>addi a0, a0, 3</code>, <code>F0(9)</code> é <code>t0</code> decrementado.</li>
-<li>O desvio <code>bnez</code> <strong>tomado</strong> emite <code>J(2)</code>: salta para a palavra 2 do ROM, e <code>n</code> volta a 0. O desvio <strong>não tomado</strong> (a última volta) emite <code>NT</code> e o fluxo segue em frente.</li>
+<li>O desvio <code>bnez</code>&ngsp;<strong>tomado</strong> emite <code>J(2)</code>: salta para a palavra 2 do ROM, e <code>n</code> volta a 0. O desvio <strong>não tomado</strong> (a última volta) emite <code>NT</code> e o fluxo segue em frente.</li>
 <li>O <code>li a7, 93</code> aparece como <code>F0(93)</code> e o <code>ecall</code> como <code>HALT</code>.</li>
 <li>Resultado: 34 instruções em 35 tokens, 1,03 token por instrução, e <code>exit=30</code> (10 × 3).</li>
 </ul>
@@ -216,26 +216,22 @@ tokens=35 instrucoes=34 tokens/instrucao=1.03 saida=b'' exit=30</span></code></p
 <app-linha-do-tempo titulo="Transformers como computadores">
 <ol role="list">
   <li>
-    <time class="lt-data" datetime="2021-02-22">22 fev. 2021</time>
-    <strong class="lt-titulo">Linear Transformers Are Secretly Fast Weight Programmers</strong>
+    <time class="lt-data" datetime="2021-02-22">22 fev. 2021</time>&ngsp;<strong class="lt-titulo">Linear Transformers Are Secretly Fast Weight Programmers</strong>
     <p class="lt-desc">Schlag, Irie e Schmidhuber mostram que atenção linear é um controlador de pesos rápidos e propõem a atualização por regra delta, base teórica da GDN.</p>
     <a class="lt-fonte" href="https://arxiv.org/abs/2102.11174" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Linear Transformers Are Secretly Fast Weight Programmers (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2023-01-30">30 jan. 2023</time>
-    <strong class="lt-titulo">Looped Transformers as Programmable Computers</strong>
+    <time class="lt-data" datetime="2023-01-30">30 jan. 2023</time>&ngsp;<strong class="lt-titulo">Looped Transformers as Programmable Computers</strong>
     <p class="lt-desc">Giannou et al. descrevem um transformer de 13 camadas, em laço e com pesos escritos à mão, que emula um pequeno computador de conjunto de instruções (uma calculadora, uma biblioteca de álgebra linear).</p>
     <a class="lt-fonte" href="https://arxiv.org/abs/2301.13196" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Looped Transformers as Programmable Computers (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-04-09">9 abr. 2026</time>
-    <strong class="lt-titulo">Loom: A Scalable Analytical Neural Computer Architecture</strong>
+    <time class="lt-data" datetime="2026-04-09">9 abr. 2026</time>&ngsp;<strong class="lt-titulo">Loom: A Scalable Analytical Neural Computer Architecture</strong>
     <p class="lt-desc">Turkcan compila C em um transformer em laço de 8 camadas, com 22 opcodes, uma instrução por passada e cerca de 4,7 milhões de parâmetros.</p>
     <a class="lt-fonte" href="https://arxiv.org/abs/2604.08816" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Loom: A Scalable Analytical Neural Computer Architecture (abre em nova aba)</span></a>
   </li>
   <li>
-    <time class="lt-data" datetime="2026-10-22">22 out. 2026</time>
-    <strong class="lt-titulo">Qwenputer</strong>
+    <time class="lt-data" datetime="2026-10-22">22 out. 2026</time>&ngsp;<strong class="lt-titulo">Qwenputer</strong>
     <p class="lt-desc">Agrawal publica a CPU RV32IM compilada em camadas adicionadas ao Qwen3.5-4B, com a memória no estado da GDN.</p>
     <a class="lt-fonte" href="https://divagr.com/blog/qwenputer" target="_blank" rel="noopener">fonte<span class="visually-hidden"> de Qwenputer (abre em nova aba)</span></a>
   </li>

@@ -13,6 +13,7 @@ import { tagCircuito, tagComponente } from './lib/circuito.mjs';
 import { tagFormula } from './lib/formula.mjs';
 import { tagQuestao } from './lib/questao.mjs';
 import { extensaoTraducao, preservarEspacos, usaTraducao } from './lib/traducao.mjs';
+import { preservaEspacosInline } from './lib/espacos.mjs';
 import { marcarMatriz, marcarTabela } from './lib/tabela-lista.mjs';
 
 const SITE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -532,6 +533,9 @@ function mdBodyToHtml(body, knownSlugs = new Set(), mdDir = SITE_ROOT) {
   // `![alt](src)` sozinho vira <p><app-figura/></p>; <figure> dentro de <p> é HTML
   // inválido (o navegador fecha o <p> antes). Tira o parágrafo em volta.
   html = html.replace(/<p>(<app-figura\b[^>]*?\/>)\s*<\/p>/g, '$1');
+
+  // Angular apaga nó de texto só com espaço: `<strong>a</strong> <em>b</em>` viraria "ab".
+  html = preservaEspacosInline(html);
 
   // Angular: TODA chave vira entidade, não só o par `{{`/`}}`.
   //
