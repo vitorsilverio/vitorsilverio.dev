@@ -1,6 +1,6 @@
 ---
 name: artigo
-description: Escrever, revisar ou publicar um artigo do blog vitorsilverio.dev (inclusive os da trilha ARM em site/proximos-artigos/). Use sempre que for criar um artigo, pegar um rascunho da fila, publicar o "artigo do dia" ou revisar um artigo já existente. Garante que todo artigo seja lido de forma independente, com introdução, desenvolvimento, exemplos, glossário, comandos, conclusão e referências verificadas.
+description: Escrever, revisar ou publicar um artigo do blog vitorsilverio.dev (inclusive os da trilha ARM em site/proximos-artigos/). Use sempre que for criar um artigo, pegar um rascunho da fila, publicar o "artigo do dia" ou revisar um artigo já existente. Garante que todo artigo seja didático, escrito de forma livre e sem autojustificativa, lido de forma independente, com introdução, problema, solução, pontos de atenção, conclusão, glossário e fontes verificadas.
 ---
 
 # Artigo do blog
@@ -19,30 +19,34 @@ Teste prático: leia o artigo fingindo ter caído nele pelo Google. Toda vez que
 
 **Outro artigo se cita pelo título, com link.** Nunca por apelido interno da rotina ("especial de domingo", "lição de sábado") nem por data relativa ("no domingo", "na semana passada", "o último artigo"): quem ler no futuro, isolado, não sabe que domingo foi. Escreva o título como texto do link, `[Título do artigo](/artigos/<slug>)`, em toda menção, inclusive no "Para ir além". A rotina de publicação é estratégia interna e não aparece no blog.
 
-Isso vale **mesmo quando já existe um rascunho pronto**. Rascunhos da fila foram escritos em sequência e costumam supor contexto dos anteriores. Sempre revise contra a estrutura abaixo antes de publicar.
+Isso vale **mesmo quando já existe um rascunho pronto**. Rascunhos da fila foram escritos em sequência e costumam supor contexto dos anteriores. Sempre revise contra o tom e a estrutura abaixo antes de publicar.
 
-## Estrutura obrigatória
+## Tom e didática
 
-Na ordem, com estes papéis (os títulos das seções podem variar, a função não):
+O artigo é uma aula, não uma defesa. Escreva como o Vítor explicaria a um colega: afirma, mostra, segue em frente. Quem ensina não pede licença a cada parágrafo.
 
-1. **Introdução** (parágrafos antes do primeiro `##`, sem título). Precisa dizer:
-   - o problema ou a pergunta que o artigo responde e por que importa;
-   - o contexto mínimo para quem chegou agora: o que é cada ferramenta ou projeto citado (`arm-box`, `arm-jitter`, etc.) em uma frase;
-   - o que o leitor vai fazer ou entender até o fim (uma lista curta de passos funciona bem);
-   - **pré-requisitos** concretos: versões (JDK, toolchain), arquivos de exemplo, o que *não* é preciso.
-   Nunca abra direto em detalhe técnico.
-2. **Desenvolvimento do tema**: seções `##` que vão do conceito ao detalhe. Defina cada termo na primeira vez que ele aparece. Siglas sempre por extenso na primeira menção.
-3. **Exemplos, quando o tema pede**: código completo e executável, com link para o arquivo quando houver: `/curso-arm/exemplos/...` para a trilha ARM e `/exemplos/<slug>/...` para os demais artigos. Mostre a **saída real** e explique o que ela revela, linha por linha quando valer a pena.
-4. **Glossário** (`## Glossário`): tabela `| Termo | O que é |` com todo termo técnico, classe ou sigla usado no texto. Cada definição deve ser compreensível sem ler o resto do artigo.
-5. **Comandos** (`## Comandos`): tabela `| Comando | O que faz |` com todo comando de shell que aparece no artigo, incluindo variações por SO (`;` vs `:` no classpath, etc.). Omita só se o artigo não tiver nenhum comando.
-6. **Conclusão** (`## Conclusão`): o que o leitor aprendeu, em 1–2 parágrafos ou bullets, e onde isso se aplica. Depois disso, um "Próximo passo" ou "Para ir além" com links **opcionais**. A conclusão precisa fechar o raciocínio por conta própria. Não pode ser só "no próximo artigo...".
-7. **Referências** (`## Referências`), depois do "Para ir além": as fontes que sustentam o que o artigo afirma. São elas que dão credibilidade ao texto. Lista com marcadores, uma fonte por item, no formato *Autor/Organização — Título (edição/versão, ano), seção quando houver*, com link quando existir. Tipos, por ordem de preferência:
+- **Sem autojustificativa.** Não abra seção explicando por que ela existe, nem feche parágrafo reafirmando o que acabou de dizer. Corte "vale notar", "é importante destacar", "com o cuidado de", "não afirmo que", "antes de seguir, convém" e afins. Ressalva real entra **uma vez**, curta, onde pertence.
+- **Didático.** Do concreto para o abstrato: primeiro o problema e um exemplo, depois o conceito e o nome técnico. Frases curtas. Uma ideia por parágrafo. Repetição só de propósito, nos pontos de atenção.
+- **Criatividade para fixar.** Alguns temas grudam na memória só com um recurso a mais. Use quando ajudar, não por obrigação: analogia do dia a dia, mnemônico, uma história curta, comparação lado a lado, um "e se...?", um mini-desafio com a resposta logo abaixo, a pegadinha clássica de prova. Em curso para concurso, mostre o item como a banca cobra (certo/errado ou múltipla escolha) e o raciocínio para acertar.
+
+## Estrutura sugerida
+
+Este é um caminho que serve para a maioria dos temas, **não uma forma obrigatória**. Os títulos podem mudar, seções podem se fundir, e um tema que pede outro formato (estudo de caso, linha do tempo, comparação) pode seguir outro roteiro. O que não pode faltar é: introdução, conclusão, glossário e fontes.
+
+1. **Introdução** (parágrafos antes do primeiro `##`, sem título). Curta. Situa quem chegou pela busca: o que é cada ferramenta, lei ou projeto citado, em uma frase, e o que a pessoa vai entender ou fazer até o fim. Pré-requisitos concretos (versões, arquivos, conhecimento prévio) entram aqui quando existirem. Não abra direto em detalhe técnico.
+2. **O problema ou desafio** que originou o tema: a situação real em que isso aparece, a dor, a pergunta da prova, o bug. É o que dá motivo para o leitor continuar.
+3. **Como resolver**: várias seções `##`, uma para cada peça necessária (componente, conceito, artigo de lei, etapa, ferramenta), indo do mais simples ao mais detalhado. Defina cada termo na primeira vez que aparece. Siglas por extenso na primeira menção. **Exemplos** quando o tema pede: código completo e executável, circuito, questão real, com link para o arquivo quando houver (`/curso-arm/exemplos/...` na trilha ARM, `/exemplos/<slug>/...` nos demais) e a **saída real**, explicada.
+4. **Pontos de atenção**: o que lembrar ou decorar. Lista curta e direta: armadilhas, números e prazos, exceções, confusões comuns. Num curso para concurso, é a "cola" da lição.
+5. **Conclusão** (`## Conclusão`): o que o leitor aprendeu e onde isso se aplica, em 1–2 parágrafos ou bullets. Fecha o raciocínio por conta própria, nunca só "no próximo artigo...". Depois, um "Para ir além" com links **opcionais**.
+6. **Glossário** (`## Glossário`): tabela `| Termo | O que é |` com todo termo técnico, classe, sigla ou instituto jurídico usado no texto. Cada definição se entende sem ler o resto do artigo.
+7. **Fontes** (`## Referências`), depois do "Para ir além": as fontes que sustentam o que o artigo afirma. São elas que dão credibilidade ao texto. Lista com marcadores, uma fonte por item, no formato *Autor/Organização — Título (edição/versão, ano), seção quando houver*, com link quando existir. Tipos, por ordem de preferência:
    - **documentação primária**: manuais de referência da Arm (ex.: *ARM Architecture Reference Manual ARMv7-A and ARMv7-R edition*, DDI 0406C; *ARMv7-M*, DDI 0403; *Armv8-A*, DDI 0487; *Procedure Call Standard*, AAPCS), manuais do GNU `as`/`ld`/GDB, especificação da JVM, docs oficiais de Angular/Java;
    - **código-fonte** dos projetos citados (`arm-jitter`, `arm-box`, emuladores) apontando arquivo ou classe;
    - **livros** (autor, título, edição, editora, ano; ISBN quando souber com certeza);
    - **referências técnicas reconhecidas da comunidade** (ex.: GBATEK para GBA/NDS, 3dbrew para 3DS).
    Regras: cite a **seção específica** do manual sempre que o artigo afirma algo dele (layout do `CPSR`, vetor de exceção, codificação de instrução). **Nunca invente** URL, número de seção, ISBN ou edição: confira cada link com WebFetch antes de publicar e, se não conseguir confirmar um detalhe, cite sem o detalhe. Links internos do blog **não** contam como referência (eles vão no "Para ir além").
-8. Rodapé da trilha (`*Trilha: ... · Módulo X, lição Y.*`) quando for artigo de curso.
+
+Quando o artigo tiver comandos de shell, acrescente **Comandos** (`## Comandos`): tabela `| Comando | O que faz |` com todos eles, incluindo variações por SO. Em lição de curso, termine com o rodapé (`*Curso: ... · Módulo X, lição Y.*`).
 
 **Fórmulas.** Quando uma fórmula é essencial ao entendimento (a relação que o artigo inteiro usa, a conta que justifica uma conclusão), não a deixe só em `código` no meio da frase: use a cerca `formula` (LaTeX, `---`, legenda `símbolo: significado`, `---`, parágrafo com o raciocínio; formato em `site/CLAUDE.md`). O gerador converte em MathML e importa `Formula`. A explicação abaixo é obrigatória no espírito: diga o que cada símbolo é e por que a fórmula vale. Notação trivial (`n - 1`, uma potência citada de passagem) continua inline. Poucas por artigo, nunca em sequência, sempre depois do parágrafo que a introduz.
 
@@ -52,6 +56,8 @@ Na ordem, com estes papéis (os títulos das seções podem variar, a função n
 
 **Linhas do tempo.** Para sequência de eventos datados (lançamentos, versões, incidentes) use a cerca `linha-do-tempo` (`data | título | descrição | link`, uma linha por evento, em ordem cronológica; data `AAAA`, `AAAA-MM` ou `AAAA-MM-DD`; formato em `site/CLAUDE.md`). Cada evento com fonte verificada; o gerador importa `LinhaDoTempo`.
 
+**Questões de treino.** Nas lições de curso, toda questão de prática usa a cerca `questao` (nunca alternativas num parágrafo `(A) …; (B) …` nem a resposta logo abaixo do enunciado): uma alternativa por linha, resposta e comentário atrás de "Ver resposta"; `autoria: propria` para item escrito por nós, `fonte:` só para questão real (formato em `site/CLAUDE.md`).
+
 **Gráficos.** Quando a **forma** dos números importa (tendência, comparação entre versões ou testes, composição de um total) use a cerca `grafico` (tipos `barras`, `barras-empilhadas`, `linhas`; metadados `resumo:` (obrigatório: diga o que o gráfico mostra, em uma ou duas frases), `unidade:`, `eixo-x:`, `eixo-y:`, `fonte:`, depois `---` e a tabela `Categoria | Série 1 | Série 2`; formato em `site/CLAUDE.md`). Para poucos valores, prefira uma tabela. Só dados reais e verificados, com a fonte; até 6 séries; introduza o gráfico no texto e comente o que ele mostra, sem repetir todos os valores. O gerador importa `Grafico` e o leitor ganha a tabela equivalente, legenda interativa, zoom e dica por teclado, mouse e toque.
 
 **Notas e glossário inline.** No rascunho use a cerca `nota` (Markdown inline; o gerador numera e importa `Nota`; `<app-nota n="N">` só se escreve à mão em post publicado — ver `site/CLAUDE.md`). Quando usar: ressalva, curiosidade ou diferença entre arquiteturas — **nunca** algo essencial ao entendimento (quem pular a nota não pode perder nada). Fatos verificados como em qualquer outro trecho. No máximo ~3 por artigo. Posicione **depois** do parágrafo ou da lista a que se refere, nunca entre um ":" e a lista que ele introduz. A tabela do Glossário também alimenta o glossário inline automático: confira na prévia quais termos foram marcados e use `data-glossario="nao"`/`"sim"` na linha da tabela se algum não fizer sentido. O teto de termos marcados cresce com o tamanho do artigo (no mínimo 8, mais uma vaga a cada 500 palavras), um cabeçalho `Nome (Sigla)` marca as duas formas, e um termo já marcado é marcado de novo quando volta 2500 palavras depois (até 1 por seção e 6 por artigo). Essa marcação é apoio, não substitui o texto: num artigo longo, quando um termo volta muito depois da primeira vez, reescreva o nome por extenso (ou a sigla com o nome) ali, sem contar com o balão.
@@ -60,7 +66,9 @@ Na ordem, com estes papéis (os títulos das seções podem variar, a função n
 
 ## Checklist de revisão (rode em todo artigo, rascunho ou não)
 
-- [ ] Introdução cumpre os 4 pontos acima.
+- [ ] Introdução curta situa quem chegou pela busca. O problema aparece antes da solução.
+- [ ] Nenhuma autojustificativa: nenhum parágrafo existe só para explicar ou defender o próprio texto. Ressalvas aparecem uma vez.
+- [ ] Pontos de atenção (ou equivalente) dizem o que lembrar.
 - [ ] Nenhuma frase depende de um link para fazer sentido ("como vimos no artigo X" sem explicar = falha).
 - [ ] Links internos apontam para `/artigos/<slug>` **publicados**. Rascunhos usam `/curso-arm` como placeholder: troque pelo artigo real se ele já existir em `site/src/app/data/articles.ts`. Se não existir, reescreva para não depender dele.
 - [ ] Glossário cobre todo termo técnico do texto. Comandos cobre todo comando.
