@@ -59,6 +59,8 @@
               [routerLink]="link.path"
               routerLinkActive="active"
               [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+              [class.secao-ativa]="emSecao(link)"
+              [attr.aria-current]="emSecao(link) ? 'true' : null"
               (click)="closeMenu()"
             >
               {{ link.label }}

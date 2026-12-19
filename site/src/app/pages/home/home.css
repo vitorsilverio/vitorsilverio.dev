@@ -42,48 +42,16 @@
   padding-bottom: 1.5rem;
 }
 
-.trilha-card {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem 2rem;
-  border-left: 4px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+.cursos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
 }
 
-.trilha-texto {
-  flex: 1 1 22rem;
-  min-width: 0;
-}
-
-.trilha-texto .eyebrow {
-  margin-bottom: 0.4rem;
-}
-
-.trilha-texto h2 {
-  margin: 0 0 0.4rem;
-  font-size: 1.5rem;
-}
-
-.trilha-texto p {
-  max-width: 60ch;
-}
-
-.trilha-prog {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.9rem;
-  margin: 0.9rem 0 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.trilha-barra {
-  width: min(100%, 14rem);
-  height: 0.6rem;
-  accent-color: var(--accent);
+.trilha .eyebrow {
+  margin: 0;
 }
 
 .latest {

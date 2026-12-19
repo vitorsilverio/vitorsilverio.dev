@@ -13,32 +13,16 @@
   </div>
 </section>
 
-<section class="container trilha" aria-labelledby="trilha-titulo">
-  <div class="card trilha-card">
-    <div class="trilha-texto">
-      <p class="eyebrow">Trilha em andamento</p>
-      <h2 id="trilha-titulo">Arquitetura ARM na prática</h2>
-      <p class="muted">
-        Do ARMv4T do Game Boy Advance ao AArch64, com assembly que você compila e roda. Uma lição
-        nova por dia.
-      </p>
-      <p class="trilha-prog">
-        <progress
-          class="trilha-barra"
-          [value]="trilha.publicadas"
-          [max]="trilha.total"
-          aria-label="Lições publicadas da trilha"
-        ></progress>
-        <span>{{ trilha.publicadas }} de {{ trilha.total }} lições publicadas</span>
-      </p>
-    </div>
-    <div class="actions">
-      <a class="btn btn-primary" routerLink="/curso-arm">Ver o curso</a>
-      @if (trilha.primeira; as p) {
-        <a class="btn btn-ghost" [routerLink]="['/artigos', p.slug]">Começar pela lição 1</a>
-      }
-    </div>
+<section class="container trilha" aria-label="Cursos em andamento">
+  <div class="section-head">
+    <p class="eyebrow">Cursos em andamento</p>
+    <a routerLink="/cursos" class="touch-link">Ver todos os cursos →</a>
   </div>
+  <ul class="cursos">
+    @for (c of cursos; track c.slug) {
+      <li><app-curso-card [curso]="c" /></li>
+    }
+  </ul>
 </section>
 
 <section class="container latest">

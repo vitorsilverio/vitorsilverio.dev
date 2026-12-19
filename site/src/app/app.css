@@ -90,7 +90,8 @@
   text-decoration: none;
 }
 
-.site-nav a.active {
+.site-nav a.active,
+.site-nav a.secao-ativa {
   color: var(--accent-strong);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
 }

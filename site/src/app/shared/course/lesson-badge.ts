@@ -3,8 +3,8 @@ import { RouterLink } from '@angular/router';
 import { posicaoNaTrilha } from './trilha';
 
 /**
- * Situa o leitor na trilha ("Lição 5 de 44 · M1 Fundamentos") quando o artigo é
- * uma lição do curso ARM, com link para o índice do curso. Não renderiza nada
+ * Situa o leitor na trilha ("Lição 5 de 44 · Curso de Arquitetura ARM · M1 Fundamentos") quando o artigo é
+ * uma lição de um curso, com link para a página do curso. Não renderiza nada
  * para os demais artigos.
  */
 @Component({
@@ -12,9 +12,9 @@ import { posicaoNaTrilha } from './trilha';
   imports: [RouterLink],
   template: `
     @if (pos(); as p) {
-      <a class="lb" routerLink="/curso-arm">
+      <a class="lb" [routerLink]="p.curso.path">
         <span class="lb-num">Lição {{ p.numero }} de {{ p.total }}</span>
-        <span class="lb-mod">{{ p.modulo.code }} · {{ p.modulo.name }}</span>
+        <span class="lb-mod">{{ p.curso.tituloCurto }} · {{ p.modulo.code }} {{ p.modulo.name }}</span>
       </a>
     }
   `,

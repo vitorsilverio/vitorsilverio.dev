@@ -19,7 +19,7 @@ const recentes = [...articles].sort((a, b) => b.date.localeCompare(a.date)).slic
 
         <div class="saidas">
           <a class="btn btn-primary" routerLink="/artigos">Ver os artigos</a>
-          <a class="btn btn-ghost" routerLink="/curso-arm">Curso de Arquitetura ARM</a>
+          <a class="btn btn-ghost" routerLink="/cursos">Cursos</a>
           <a class="btn btn-ghost" routerLink="/">Início</a>
         </div>
 

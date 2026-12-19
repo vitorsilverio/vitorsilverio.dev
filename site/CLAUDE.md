@@ -199,8 +199,18 @@ novo, sem regenerar nada:
 Por isso o gerador **não** precisa emitir esses atributos no `<pre>`; ele só os emite no
 wrapper das tabelas. Não renomeie `.prose` nem mude sua estrutura: a medição de leitura
 (`ReadingTracker`) e a barra de progresso (`app-reading-progress`) usam esse elemento.
-Artigos da trilha ainda mostram "Lição X de N" (`app-lesson-badge`) e "Próximo na trilha"
-(`app-lesson-next`), a partir de `src/app/data/course.ts`.
+Lições de curso ainda mostram "Lição X de N" (`app-lesson-badge`) e "Próximo na trilha"
+(`app-lesson-next`), a partir dos cursos registrados em `src/app/data/cursos.ts`.
+
+## Cursos
+
+O site tem vários cursos, cada um num arquivo: a trilha ARM em `src/app/data/course.ts` (que também
+define os tipos `Curso`, `CourseModule`, `CourseLesson`) e os demais em `src/app/data/cursos/<slug>.ts`,
+exportando um `Curso`. Todos entram no array `cursos` de `src/app/data/cursos.ts`; daí saem a rota de
+cada curso (no `path` dele; o ARM continua em `/curso-arm`), o índice `/cursos`, os cards da home,
+o item "Cursos" do menu e o teste de a11y. Os scripts `.mjs` (prerender, sitemap, llms.txt) leem os
+arquivos por regex (`scripts/lib/cursos-data.mjs`), e `cursos-data.test.ts` confere contra o registro:
+mantenha `path: '/...'` e `slug: '...', status: '...'` em linhas próprias.
 
 ## Notas e glossário inline
 
@@ -252,6 +262,48 @@ Calcular `Q` a partir de `d` é rápido; o caminho inverso é inviável.
 Coloque a fórmula **depois** do parágrafo que a introduz. Evite várias seguidas. Em post publicado,
 rode o gerador com o rascunho (slug temporário, `--dry-run --print`) e cole o bloco `<app-formula>`;
 não escreva MathML à mão.
+
+**Questão de prova** (`app-questao`, `src/app/shared/questao/`): item de concurso no formato da banca, para
+o treino no fim das lições de curso. Enunciado, alternativas **uma por linha** com marcador `(A)`…`(E)`
+(ou "Certo / Errado") e a resposta escondida num `<details>` nativo ("Ver resposta"), que traz a resposta e o
+comentário: o leitor tenta antes de ver, e funciona sem JS, no pré-render, com teclado e leitor de tela.
+Nunca escreva alternativas num parágrafo `(A) …; (B) …`.
+
+**Interativa**: depois do boot no navegador (`afterNextRender`) a lista estática do pré-render é trocada por
+radios nativos (um grupo por questão, mesma aparência e altura, sem salto de layout; sem JS fica a lista +
+`<details>`). Marcar mostra em texto e em `role="status"` "Você marcou (B): errado. Resposta: (E)." (ou
+"…: certo."), põe selos com ícone+texto nas opções (nunca só cor), abre o comentário; **Refazer** limpa.
+Persistência em `QuestaoStorage` (`questao-storage.ts`): uma chave `vs-questoes-v1` no localStorage,
+`{ v:1, itens: { [id]: { r, t } } }`, **TTL de 30 dias** e teto de **200** entradas (as mais antigas saem), purga a
+cada leitura/escrita, tudo em try/catch (sem storage vira memória). O id é `pathname#hash(enunciado|resposta)`:
+estável entre builds e imune a reordenar questões; editar o enunciado zera a resposta salva de propósito. Uso
+funcional, sem consentimento; está listado na página de privacidade.
+
+No **rascunho** use a cerca `questao`; o resto da linha de abertura é o rótulo: `Item 3 · múltipla escolha`
+para item de autoria própria, ou banca, ano e órgão para questão real (`Cebraspe 2024 · TCE-PR`). Três seções
+separadas por uma linha só com `---`: metadados (`tipo: multipla | certo-errado`, `resposta:` letra ou
+`certo`/`errado`, opcionais `fonte:` link http(s), só para questão real, e `autoria: propria`, que mostra
+"Questão de minha autoria, no estilo da banca"); enunciado em Markdown inline (linha em branco separa
+parágrafos) seguido, só em `multipla`, das alternativas `A) texto` a `E) texto`, uma por linha, em ordem;
+comentário (Markdown inline, opcional). Questão sem resposta, com resposta fora das alternativas, com menos
+de 2 alternativas, letras fora de ordem ou `certo-errado` com alternativas é ignorada com aviso; o gerador
+escapa o texto como na nota e acrescenta o import `Questao`.
+
+````markdown
+```questao Item 3 · múltipla escolha
+tipo: multipla
+resposta: E
+autoria: propria
+---
+Qual das opções NÃO é fundamento da República Federativa do Brasil?
+
+A) soberania
+B) cidadania
+E) separação dos Poderes
+---
+Está no art. 2º, não na lista do art. 1º.
+```
+````
 
 **Linha do tempo** (`app-linha-do-tempo`, `src/app/shared/linha-do-tempo/`): sequência de eventos datados
 (lançamentos, versões, incidentes). Linha vertical com marcadores, data em destaque, título, descrição e

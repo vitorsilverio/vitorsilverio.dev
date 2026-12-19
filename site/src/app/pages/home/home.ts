@@ -3,11 +3,12 @@ import { RouterLink } from '@angular/router';
 import { articles } from '../../data/articles';
 import { formatPtDate } from '../../shared/date.util';
 import { SeoService } from '../../shared/seo.service';
-import { resumoDaTrilha } from '../../shared/course/trilha';
+import { cursos } from '../../data/cursos';
+import { CursoCard } from '../../shared/course/curso-card';
 import { textoPuro } from '../../shared/prose/prose.util';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, CursoCard],
   selector: 'app-home',
   templateUrl: './home.html',
   styleUrl: './home.css',
@@ -22,7 +23,7 @@ export class Home {
 
   protected readonly formattedDate = (iso: string): string => formatPtDate(iso, 'short');
 
-  protected readonly trilha = resumoDaTrilha();
+  protected readonly cursos = cursos;
 
   /** O card nunca mostra markdown cru, mesmo que o excerpt traga. */
   protected readonly resumoDe = (a: { excerpt: string }): string => textoPuro(a.excerpt);

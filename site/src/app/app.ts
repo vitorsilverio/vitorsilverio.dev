@@ -19,17 +19,21 @@ import {
   RouterLinkActive,
   RouterOutlet,
 } from '@angular/router';
-import { filter } from 'rxjs';
+import { filter, map } from 'rxjs';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ThemeService } from './theme.service';
 import { ConsentBanner } from './shared/consent/consent-banner';
 import { ConsentService } from './shared/consent/consent.service';
 import { SeoService } from './shared/seo.service';
 import { PERSON_ID } from './shared/seo-jsonld';
 import { PLATFORM_ID } from '@angular/core';
+import { cursos } from './data/cursos';
 
 interface NavLink {
   readonly path: string;
   readonly label: string;
+  /** Outras URLs da mesma seção: o link fica ativo nelas também (ex.: Cursos numa página de curso). */
+  readonly secao?: readonly string[];
 }
 
 @Component({
@@ -51,6 +55,21 @@ export class App {
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
+  /** Caminho atual sem query nem fragmento, para marcar a seção ativa do menu. */
+  private readonly caminho = toSignal(
+    this.router.events.pipe(
+      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+      map((e) => e.urlAfterRedirects),
+    ),
+    { initialValue: this.router.url },
+  );
+
+  /** O link está numa das outras URLs da sua seção (ex.: Cursos dentro de /curso-arm). */
+  protected emSecao(link: NavLink): boolean {
+    const atual = this.caminho().split(/[?#]/)[0].replace(/\/$/, '');
+    return !!link.secao?.some((p) => atual === p || atual.startsWith(`${p}/`));
+  }
 
   // Recuperação pós-deploy: se um lazy chunk falhar (bundle antigo em cache
   // após novo deploy aponta para hashes que não existem mais), recarrega a
@@ -163,7 +182,7 @@ export class App {
     { path: '/', label: 'Início' },
     { path: '/projetos', label: 'Projetos' },
     { path: '/curriculo', label: 'Currículo' },
-    { path: '/curso-arm', label: 'Curso ARM' },
+    { path: '/cursos', label: 'Cursos', secao: cursos.map((c) => c.path) },
     { path: '/artigos', label: 'Artigos' },
   ];
 

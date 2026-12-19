@@ -37,9 +37,9 @@ import { posicaoNaTrilha } from './trilha';
             </div>
           }
         } @else {
-          <p>Esta é a última lição publicada da trilha.</p>
+          <p>Esta é a última lição publicada deste curso.</p>
         }
-        <a class="ln-todas" routerLink="/curso-arm">Ver todas as lições do curso</a>
+        <a class="ln-todas" [routerLink]="p.curso.path">Ver todas as lições: {{ p.curso.titulo }}</a>
       </aside>
     }
   `,

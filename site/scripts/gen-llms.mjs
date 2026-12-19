@@ -3,6 +3,7 @@
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { lerCursos } from './lib/cursos-data.mjs';
 
 const SITE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ARTICLES_TS = resolve(SITE_ROOT, 'src/app/data/articles.ts');
@@ -30,11 +31,8 @@ const linkText = (s) => s.replace(/\s+/g, ' ').replace(/[[\]]/g, '\\$&').trim();
 
 const pages = [
   ['Início', '/', 'apresentação e últimos artigos'],
-  [
-    'Curso de Arquitetura ARM',
-    '/curso-arm',
-    'trilha prática de arquitetura ARM (arm-jitter, armbox e emuladores), do ARMv4T ao AArch64',
-  ],
+  ['Cursos', '/cursos', 'índice dos cursos: trilhas de estudo com lições independentes'],
+  ...lerCursos(SITE_ROOT).map((c) => [c.titulo, c.path, c.resumo]),
   ['Artigos', '/artigos', 'índice completo de artigos'],
   [
     'Projetos',

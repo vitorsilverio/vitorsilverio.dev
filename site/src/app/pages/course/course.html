@@ -1,28 +1,24 @@
 <section class="page">
   <div class="container">
     <header class="page-header">
-      <span class="eyebrow">Trilha</span>
-      <h1 tabindex="-1">Arquitetura ARM na prática</h1>
-      <p>
-        Curso técnico baseado em código real: o emulador <code>arm-jitter</code> e
-        seus consumidores (<code>armbox</code>, <code>gbaemu</code>,
-        <code>ndsemu</code>, <code>n3dsemu</code>, <code>virtual-arm-box</code>).
-        Todo conceito vem com assembly que você compila e roda. Do ARMv4T do Game
-        Boy Advance até o AArch64.
-      </p>
+      <p class="eyebrow"><a routerLink="/cursos">Cursos</a></p>
+      <h1 tabindex="-1">{{ c().titulo }}</h1>
+      <p [innerHTML]="c().introHtml"></p>
       <p class="muted progress">
-        {{ published() }} de {{ total() }} lições publicadas · uma nova por dia.
+        {{ resumo().publicadas }} de {{ resumo().total }} lições publicadas.
         <a href="/feed.xml">Assine o RSS</a> para acompanhar.
       </p>
-      <nav class="resources" aria-label="Código e referência dos projetos">
-        @for (r of resources; track r.href) {
-          <a [href]="r.href" target="_blank" rel="noopener">{{ r.label }}</a>
-        }
-      </nav>
+      @if (c().recursos; as recursos) {
+        <nav class="resources" aria-label="Código e referência do curso">
+          @for (r of recursos; track r.href) {
+            <a [href]="r.href" target="_blank" rel="noopener">{{ r.label }}</a>
+          }
+        </nav>
+      }
     </header>
 
     <ol class="modules">
-      @for (mod of modules; track mod.code) {
+      @for (mod of c().modulos; track mod.code) {
         <li class="module card">
           <div class="module-head">
             <span class="module-code">{{ mod.code }}</span>
@@ -59,22 +55,20 @@
       }
     </ol>
 
-    <section class="examples card" aria-labelledby="ex-title">
-      <h2 id="ex-title">Exemplos de código</h2>
-      <p class="muted">
-        Os fontes de assembly usados nos artigos, montados e testados com o
-        <code>arm-none-eabi</code> e rodados no <code>arm-box</code>. Cada
-        <code>.s</code> tem o <code>.elf</code> pré-montado no mesmo diretório.
-      </p>
-      <ul class="example-list">
-        @for (ex of examples; track ex.file) {
-          <li>
-            <a [href]="'/curso-arm/exemplos/' + ex.file">{{ ex.file }}</a>
-            <span class="example-lesson">{{ ex.lesson }}</span>
-            <span class="muted">{{ ex.desc }}</span>
-          </li>
-        }
-      </ul>
-    </section>
+    @if (c().exemplos; as ex) {
+      <section class="examples card" aria-labelledby="ex-title">
+        <h2 id="ex-title">Exemplos de código</h2>
+        <p class="muted" [innerHTML]="ex.introHtml"></p>
+        <ul class="example-list">
+          @for (item of ex.itens; track item.file) {
+            <li>
+              <a [href]="ex.base + item.file">{{ item.file }}</a>
+              <span class="example-lesson">{{ item.lesson }}</span>
+              <span class="muted">{{ item.desc }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+    }
   </div>
 </section>

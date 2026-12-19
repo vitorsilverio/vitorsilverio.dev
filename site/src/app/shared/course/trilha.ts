@@ -1,47 +1,57 @@
-import { courseModules, type CourseLesson, type CourseModule } from '../../data/course';
+import type { CourseLesson, CourseModule, Curso } from '../../data/course';
+import { cursos as todosOsCursos } from '../../data/cursos';
 
 export interface PosicaoNaTrilha {
-  /** Número da lição na trilha, a partir de 1. */
+  readonly curso: Curso;
+  /** Número da lição no curso, a partir de 1. */
   readonly numero: number;
   readonly total: number;
   readonly modulo: CourseModule;
   readonly licao: CourseLesson;
-  /** Próxima lição da trilha (publicada ou ainda planejada), se houver. */
+  /** Próxima lição do curso (publicada ou ainda planejada), se houver. */
   readonly proxima?: CourseLesson;
   readonly moduloProxima?: CourseModule;
 }
 
 /**
- * Onde um artigo está na trilha "Arquitetura ARM na prática". `undefined` para
- * artigos que não fazem parte da trilha (ex.: Angular, boas-vindas).
+ * Onde um artigo está nos cursos do site. `undefined` para artigos que não são
+ * lição publicada de nenhum curso (ex.: Angular, boas-vindas).
  */
 export function posicaoNaTrilha(
   slug: string | undefined,
-  modulos: readonly CourseModule[] = courseModules,
+  cursos: readonly Curso[] = todosOsCursos,
 ): PosicaoNaTrilha | undefined {
   if (!slug) return undefined;
-  const plana = modulos.flatMap((modulo) => modulo.lessons.map((licao) => ({ modulo, licao })));
-  const i = plana.findIndex((p) => p.licao.slug === slug && p.licao.status === 'published');
-  if (i < 0) return undefined;
-  const prox = plana[i + 1];
-  return {
-    numero: i + 1,
-    total: plana.length,
-    modulo: plana[i].modulo,
-    licao: plana[i].licao,
-    proxima: prox?.licao,
-    moduloProxima: prox?.modulo,
-  };
+  for (const curso of cursos) {
+    const plana = curso.modulos.flatMap((modulo) =>
+      modulo.lessons.map((licao) => ({ modulo, licao })),
+    );
+    const i = plana.findIndex((p) => p.licao.slug === slug && p.licao.status === 'published');
+    if (i < 0) continue;
+    const prox = plana[i + 1];
+    return {
+      curso,
+      numero: i + 1,
+      total: plana.length,
+      modulo: plana[i].modulo,
+      licao: plana[i].licao,
+      proxima: prox?.licao,
+      moduloProxima: prox?.modulo,
+    };
+  }
+  return undefined;
 }
 
-/** Resumo da trilha para a home e para a página do curso. */
-export function resumoDaTrilha(modulos: readonly CourseModule[] = courseModules): {
-  publicadas: number;
-  total: number;
-  primeira?: CourseLesson;
-  ultima?: CourseLesson;
-} {
-  const todas = modulos.flatMap((m) => m.lessons);
+export interface ResumoDoCurso {
+  readonly publicadas: number;
+  readonly total: number;
+  readonly primeira?: CourseLesson;
+  readonly ultima?: CourseLesson;
+}
+
+/** Progresso de um curso, para os cards da home, de /cursos e para a página do curso. */
+export function resumoDaTrilha(curso: Curso): ResumoDoCurso {
+  const todas = curso.modulos.flatMap((m) => m.lessons);
   const publicadas = todas.filter((l) => l.status === 'published');
   return {
     publicadas: publicadas.length,

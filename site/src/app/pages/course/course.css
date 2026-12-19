@@ -194,3 +194,7 @@ a.lesson-link:hover {
   border-radius: 999px;
   padding: 0.1rem 0.5rem;
 }
+
+.page-header .eyebrow a {
+  color: inherit;
+}

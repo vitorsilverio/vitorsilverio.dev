@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { lerArticles } from './lib/articles-data.mjs';
 import { agruparTags } from './lib/tags.mjs';
+import { lerCursos } from './lib/cursos-data.mjs';
 
 const SITE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ARTICLES_TS = resolve(SITE_ROOT, 'src/app/data/articles.ts');
@@ -15,14 +16,14 @@ const withSlash = (p) => (p === '/' || p.endsWith('/') ? p : `${p}/`);
 
 const articles = lerArticles(ARTICLES_TS);
 
-// Lições publicadas da trilha (course.ts): o /curso-arm muda quando uma delas muda.
-const licoesPublicadas = new Set(
-  [...readFileSync(resolve(SITE_ROOT, 'src/app/data/course.ts'), 'utf8').matchAll(
-    /slug:\s*'([^']+)',\s*status:\s*'published'/g,
-  )].map((m) => m[1]),
-);
 const modificado = (a) => a.updated ?? a.date;
 const maisRecente = (lista) => lista.map(modificado).sort().at(-1);
+
+// Cada página de curso muda quando uma lição publicada dela muda; /cursos, quando qualquer uma muda.
+const cursos = lerCursos(SITE_ROOT).map((c) => ({
+  loc: c.path,
+  lastmod: maisRecente(articles.filter((a) => c.licoesPublicadas.has(a.slug))),
+}));
 
 // <lastmod> só quando há uma data real de mudança de conteúdo; o Google ignora
 // <changefreq> e <priority> (doc "Build and submit a sitemap"), então não saem.
@@ -31,7 +32,8 @@ const staticPages = [
   { loc: '/', lastmod: maisRecente(articles), image: `${BASE}/assets/og-default.png` },
   { loc: '/projetos' },
   { loc: '/curriculo' },
-  { loc: '/curso-arm', lastmod: maisRecente(articles.filter((a) => licoesPublicadas.has(a.slug))) },
+  { loc: '/cursos', lastmod: cursos.map((c) => c.lastmod).filter(Boolean).sort().at(-1) },
+  ...cursos,
   { loc: '/privacidade' },
   { loc: '/artigos', lastmod: maisRecente(articles) },
   { loc: '/tags', lastmod: maisRecente(articles) },

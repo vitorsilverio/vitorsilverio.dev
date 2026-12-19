@@ -6,6 +6,7 @@ import { App } from './app';
 import { routes } from './app.routes';
 import axe from 'axe-core';
 import { articles } from './data/articles';
+import { cursos } from './data/cursos';
 import { Grafico } from './shared/grafico/grafico';
 import { GRAFICO_MOTOR } from './shared/grafico/grafico-motor';
 
@@ -16,7 +17,8 @@ describe('Acessibilidade (axe-core)', () => {
     '/',
     '/projetos',
     '/curriculo',
-    '/curso-arm',
+    '/cursos',
+    ...cursos.map((c) => c.path),
     '/privacidade',
     '/artigos',
     '/artigos?tag=ARM',
