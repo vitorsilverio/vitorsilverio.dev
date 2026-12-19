@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://vitorsilverio.dev/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://vitorsilverio.dev/assets/og-default.png</image:loc></image:image>
   </url>
   <url>
@@ -12,19 +12,27 @@
     <loc>https://vitorsilverio.dev/curriculo/</loc>
   </url>
   <url>
+    <loc>https://vitorsilverio.dev/cursos/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
     <loc>https://vitorsilverio.dev/curso-arm/</loc>
     <lastmod>2026-10-31</lastmod>
+  </url>
+  <url>
+    <loc>https://vitorsilverio.dev/curso-legislacao-ti/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://vitorsilverio.dev/privacidade/</loc>
   </url>
   <url>
     <loc>https://vitorsilverio.dev/artigos/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://vitorsilverio.dev/tags/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://vitorsilverio.dev/tags/tutorial/</loc>
@@ -360,5 +368,10 @@
     <loc>https://vitorsilverio.dev/artigos/pdfsift-markdown-para-agentes-vibe-coding/</loc>
     <lastmod>2026-12-11</lastmod>
     <image:image><image:loc>https://vitorsilverio.dev/assets/covers/pdfsift-markdown-para-agentes-vibe-coding.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vitorsilverio.dev/artigos/o-que-e-norma-juridica/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://vitorsilverio.dev/assets/covers/o-que-e-norma-juridica.png</image:loc></image:image>
   </url>
 </urlset>

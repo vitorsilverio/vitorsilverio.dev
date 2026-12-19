@@ -7,7 +7,9 @@ Idioma: português (pt-BR). Ao reutilizar trechos, cite a fonte com link para a 
 ## Páginas
 
 - [Início](https://vitorsilverio.dev/): apresentação e últimos artigos
-- [Curso de Arquitetura ARM](https://vitorsilverio.dev/curso-arm): trilha prática de arquitetura ARM (arm-jitter, armbox e emuladores), do ARMv4T ao AArch64
+- [Cursos](https://vitorsilverio.dev/cursos): índice dos cursos: trilhas de estudo com lições independentes
+- [Arquitetura ARM na prática](https://vitorsilverio.dev/curso-arm): Do ARMv4T do Game Boy Advance ao AArch64, com assembly que você compila e roda no emulador.
+- [Legislação de TI para concursos](https://vitorsilverio.dev/curso-legislacao-ti): Do zero absoluto até o nível de prova: o que é uma norma jurídica, a Constituição, a LAI, a LGPD, as licitações de TI e a segurança no setor público.
 - [Artigos](https://vitorsilverio.dev/artigos): índice completo de artigos
 - [Projetos](https://vitorsilverio.dev/projetos): emuladores e ferramentas em Java (arm-jitter, arm-box, gbaemu, gbcemu, ndsemu, n3dsemu)
 - [Currículo](https://vitorsilverio.dev/curriculo): experiência, formação, certificações e contato
@@ -15,6 +17,7 @@ Idioma: português (pt-BR). Ao reutilizar trechos, cite a fonte com link para a 
 
 ## Artigos
 
+- [O que é norma jurídica e para que serve](https://vitorsilverio.dev/artigos/o-que-e-norma-juridica): Primeira lição do curso de Legislação de TI para concursos, começando do zero: o que é uma norma jurídica, a diferença entre direito público e privado, entre regra e princípio, e como a Constituição de 1988 organiza o Estado em três Poderes e quatro tipos de ente federativo (arts. 1º, 2º e 18).
 - [pdfsift: PDF em Markdown para agentes de IA, feito por vibe coding](https://vitorsilverio.dev/artigos/pdfsift-markdown-para-agentes-vibe-coding): O pdfsift é um conversor de PDF para Markdown que criei para agentes de IA: títulos, listas, tabelas e marcadores de página em vez de texto corrido, mais um comando de busca que devolve a página e a linha da tabela. Foi todo feito por vibe coding, e não roda modelo de IA nenhum. Mostro o problema com o pdftotext, como a ferramenta funciona, as medições de estrutura e o experimento com agentes (parcial, com modelos gratuitos) que testa se ela os deixa mais certeiros e mais baratos.
 - [Qwenputer: uma CPU RISC-V nos pesos de um LLM, lida como se fosse um emulador](https://vitorsilverio.dev/artigos/qwenputer-cpu-risc-v-nos-pesos): Um projeto compila uma CPU RV32IM nas camadas do Qwen3.5-4B e diz que ela é exata. Leio o Qwenputer como leio um emulador, separo o que o autor declara do que consegui verificar em Docker (a referência em Python contra o qemu e o riscv-tests recompilado) e comparo o ciclo dele com o do ArmCore.step().
 - [Assinatura digital de PDF por dentro: PAdES, carimbo do tempo e validação de longo prazo, com ICP-Brasil](https://vitorsilverio.dev/artigos/assinatura-pdf-pades-icp-brasil): Abro um PDF assinado byte a byte: o ByteRange, o /Contents, as revisões, o /DSS e o carimbo de documento. Monto em Docker uma autoridade certificadora e uma autoridade de carimbo do tempo de teste, assino o mesmo arquivo nos quatro níveis do PAdES (B-B, B-T, B-LT e B-LTA), mostro por que só os níveis de longo prazo (B-LT e B-LTA) validam depois que o certificado vence, explico as quatro políticas PAdES da ICP-Brasil, o ciclo da Lista de Políticas de Assinatura e o que muda com chave em HSM, e fecho com um checklist de implementação e as defesas contra os ataques publicados.

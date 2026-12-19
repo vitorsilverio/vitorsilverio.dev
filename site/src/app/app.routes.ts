@@ -1,5 +1,6 @@
 import { Routes, UrlSegment, type UrlMatchResult } from '@angular/router';
 import { tagPorSlug } from './data/tags';
+import { cursos } from './data/cursos';
 
 const postLoaders = {
   'boas-vindas': () =>
@@ -86,6 +87,8 @@ const postLoaders = {
     import('./pages/article-detail/posts/qwenputer-cpu-risc-v-nos-pesos').then((m) => m.ArticleQwenputerCpuRiscVNosPesos),
   'pdfsift-markdown-para-agentes-vibe-coding': () =>
     import('./pages/article-detail/posts/pdfsift-markdown-para-agentes-vibe-coding').then((m) => m.ArticlePdfsiftMarkdownParaAgentesVibeCoding),
+  'o-que-e-norma-juridica': () =>
+    import('./pages/article-detail/posts/o-que-e-norma-juridica').then((m) => m.ArticleOQueENormaJuridica),
 } as const;
 
 /** Casa /tags/<slug> só para tags que existem; qualquer outro slug cai no 404. */
@@ -118,10 +121,17 @@ export const routes: Routes = [
     title: 'Política de privacidade · Vítor Silvério',
   },
   {
-    path: 'curso-arm',
-    loadComponent: () => import('./pages/course/course').then((m) => m.Course),
-    title: 'Curso de Arquitetura ARM · Vítor Silvério',
+    path: 'cursos',
+    loadComponent: () => import('./pages/courses/courses').then((m) => m.Courses),
+    title: 'Cursos · Vítor Silvério',
   },
+  // Uma rota por curso, no path do próprio curso (o ARM continua em /curso-arm).
+  ...cursos.map((c) => ({
+    path: c.path.slice(1),
+    loadComponent: () => import('./pages/course/course').then((m) => m.Course),
+    data: { curso: c.slug },
+    title: `${c.tituloCurto} · Vítor Silvério`,
+  })),
   {
     path: 'artigos',
     loadComponent: () =>

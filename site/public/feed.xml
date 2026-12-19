@@ -6,7 +6,18 @@
     <atom:link href="https://vitorsilverio.dev/feed.xml" rel="self" type="application/rss+xml" />
     <description>Artigos sobre ARM, emulação e tecnologia, escritos com ajuda de IA por Vítor Silvério.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Fri, 11 Dec 2026 11:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 11:00:00 GMT</lastBuildDate>
+    <item>
+      <title>O que é norma jurídica e para que serve</title>
+      <link>https://vitorsilverio.dev/artigos/o-que-e-norma-juridica/</link>
+      <guid isPermaLink="true">https://vitorsilverio.dev/artigos/o-que-e-norma-juridica/</guid>
+      <pubDate>Sat, 19 Dec 2026 11:00:00 GMT</pubDate>
+      <description>Primeira lição do curso de Legislação de TI para concursos, começando do zero: o que é uma norma jurídica, a diferença entre direito público e privado, entre regra e princípio, e como a Constituição de 1988 organiza o Estado em três Poderes e quatro tipos de ente federativo (arts. 1º, 2º e 18).</description>
+      <category>Legislação de TI</category>
+      <category>Concursos</category>
+      <category>Direito Constitucional</category>
+      <category>Constituição Federal</category>
+    </item>
     <item>
       <title>pdfsift: PDF em Markdown para agentes de IA, feito por vibe coding</title>
       <link>https://vitorsilverio.dev/artigos/pdfsift-markdown-para-agentes-vibe-coding/</link>

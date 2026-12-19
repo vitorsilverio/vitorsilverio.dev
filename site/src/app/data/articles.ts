@@ -330,4 +330,12 @@ export const articles: readonly ArticleMeta[] = [
     excerpt: 'O pdfsift é um conversor de PDF para Markdown que criei para agentes de IA: títulos, listas, tabelas e marcadores de página em vez de texto corrido, mais um comando de busca que devolve a página e a linha da tabela. Foi todo feito por vibe coding, e não roda modelo de IA nenhum. Mostro o problema com o pdftotext, como a ferramenta funciona, as medições de estrutura e o experimento com agentes (parcial, com modelos gratuitos) que testa se ela os deixa mais certeiros e mais baratos.',
     tags: ['pdfsift', 'PDF', 'Markdown', 'Vibe coding', 'Claude Code', 'LLM', 'Agentes', 'MCP', 'Rust'],
   },
+  {
+    slug: 'o-que-e-norma-juridica',
+    title: 'O que é norma jurídica e para que serve',
+    date: '2026-12-19',
+    readingTime: '10 min',
+    excerpt: 'Primeira lição do curso de Legislação de TI para concursos, começando do zero: o que é uma norma jurídica, a diferença entre direito público e privado, entre regra e princípio, e como a Constituição de 1988 organiza o Estado em três Poderes e quatro tipos de ente federativo (arts. 1º, 2º e 18).',
+    tags: ['Legislação de TI', 'Concursos', 'Direito Constitucional', 'Constituição Federal'],
+  },
 ];
